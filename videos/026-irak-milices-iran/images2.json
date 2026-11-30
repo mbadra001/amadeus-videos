@@ -1,0 +1,15 @@
+[
+ {"source":"loc","q":"Mosul Iraq","n":3},
+ {"source":"loc","q":"Karbala Iraq","n":3},
+ {"source":"loc","q":"Basra Iraq","n":2},
+ {"source":"loc","q":"Tehran Persia","n":2},
+ {"source":"nasa","q":"Iraq","n":3},
+ {"source":"nasa","q":"Mosul dam","n":2},
+ {"source":"cma","q":"Baghdad","n":2},
+ {"source":"openverse","q":"Mosul Iraq","n":3},
+ {"source":"openverse","q":"Karbala","n":3},
+ {"source":"openverse","q":"Tehran Azadi tower","n":2},
+ {"source":"openverse","q":"oil tanker ship","n":2},
+ {"source":"openverse","q":"US soldiers Iraq 2003 Baghdad","n":3},
+ {"source":"openverse","q":"Iraq displaced families","n":2}
+]
