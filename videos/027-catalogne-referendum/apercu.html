@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Catalogne : 2,3 millions de votes jamais reconnus</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo+Black&family=DM+Serif+Display&family=Space+Mono:wght@400;700&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#0E0D0C;overflow:hidden}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,FPS=30;
+const OR='#E5B547',ORF='#A07828',CR='#F0E8D6',RG='#D62C30',GR='#78746C';
+window.DUREE=62.55;
+const MOTS=[[0.1, 1.237, "2,3 millions"], [1.25, 1.375, "de"], [1.387, 1.85, "votes"], [2.725, 3.112, "Jamais"], [3.125, 3.562, "reconnus"], [3.575, 3.75, "par"], [3.762, 4.312, "Madrid"], [5.175, 5.387, "Le"], [5.4, 5.687, "1er"], [5.7, 6.837, "octobre 2017"], [7.2, 7.362, "la"], [7.375, 7.825, "Catalogne"], [7.837, 8.075, "vote"], [8.087, 8.262, "pour"], [8.275, 8.375, "son"], [8.387, 9.3, "indépendance"], [10.175, 10.412, "Ce"], [10.425, 11.312, "29 novembre"], [11.637, 11.762, "la"], [11.775, 12.05, "droite"], [12.062, 12.287, "gagne"], [12.3, 12.4, "les"], [12.412, 12.85, "élections"], [12.862, 12.937, "en"], [12.95, 13.525, "Espagne"], [13.725, 14.725, "186 sièges"], [14.737, 14.887, "sur"], [14.9, 15.875, "350"], [16.75, 17.125, "Pourquoi"], [17.137, 17.25, "ça"], [17.262, 17.362, "te"], [17.375, 17.987, "concerne"], [18.862, 19.062, "Huit"], [19.075, 19.325, "millions"], [19.337, 19.45, "de"], [19.462, 19.962, "Catalans"], [20.225, 20.462, "collés"], [20.475, 20.512, "à"], [20.525, 20.625, "la"], [20.637, 21.237, "France"], [22.112, 22.65, "Remontons"], [22.662, 22.775, "le"], [22.787, 23.05, "temps"], [23.925, 25.75, "11 septembre 1714"], [25.975, 26.475, "Barcelone"], [26.487, 26.712, "tombe"], [26.725, 26.962, "face"], [26.975, 27.037, "à"], [27.05, 27.375, "Philippe"], [27.387, 27.65, "V"], [27.737, 28.775, "1939"], [28.987, 29.337, "Franco"], [29.35, 29.625, "chasse"], [29.637, 29.762, "le"], [29.775, 30.175, "catalan"], [30.187, 30.287, "de"], [30.3, 30.387, "la"], [30.4, 30.537, "vie"], [30.55, 31.175, "publique"], [32.05, 33.462, "1979"], [33.662, 34.137, "l'autonomie"], [34.15, 34.6, "revient"], [35.462, 36.287, "2017"], [36.512, 37.075, "référendum"], [37.087, 37.55, "interdit"], [37.887, 38.662, "43 %"], [38.675, 38.775, "de"], [38.787, 39.65, "participation"], [40.525, 41.125, "Puigdemont"], [41.137, 41.737, "s'exile"], [42.6, 42.787, "Pour"], [42.8, 42.875, "les"], [42.887, 43.762, "indépendantistes"], [44.087, 44.15, "un"], [44.162, 44.462, "peuple"], [44.475, 44.5, "a"], [44.512, 44.6, "le"], [44.612, 44.8, "droit"], [44.812, 44.925, "de"], [44.937, 45.537, "choisir"], [46.4, 46.6, "Pour"], [46.612, 47.062, "Madrid"], [47.387, 47.525, "la"], [47.537, 48.2, "Constitution"], [48.212, 48.325, "rend"], [48.337, 48.762, "l'Espagne"], [48.775, 49.475, "indivisible"], [50.337, 50.525, "Pour"], [50.537, 50.625, "la"], [50.637, 51.012, "droite"], [51.337, 51.862, "l'amnistie"], [51.875, 52.0, "de"], [52.012, 52.762, "2024"], [52.775, 52.937, "était"], [52.95, 53.137, "une"], [53.15, 53.625, "faute"], [54.5, 55.1, "Aujourd'hui"], [55.4, 55.975, "Puigdemont"], [55.987, 56.112, "peut"], [56.125, 56.587, "rentrer"], [57.45, 57.662, "Mais"], [57.675, 57.95, "face"], [57.962, 58.037, "à"], [58.05, 58.112, "un"], [58.125, 58.375, "nouveau"], [58.387, 59.012, "pouvoir"], [59.875, 60.0, "Et"], [60.012, 60.1, "la"], [60.112, 60.525, "question"], [60.537, 60.8, "reste"], [60.812, 61.2, "ouverte"], [61.512, 61.825, "depuis"], [61.837, 62.15, "ces"]];
+const ctx=document.getElementById('c').getContext('2d');
+const IMG={};
+const FICHIERS=["c_catalogne.png", "c_espagne.png", "c_europe.png", "c_exil.png", "c_frontiere.png", "c_madrid_barcelone.png", "drapeau_es-ct.svg", "drapeau_es.svg", "drapeau_eu.svg", "drapeau_fr.svg", "loc_barcelona-spain_1.jpg", "loc_barcelona-spain_2.jpg", "loc_barcelona-spain_3.jpg", "loc_madrid-spain_1.jpg", "loc_madrid-spain_2.jpg", "loc_madrid-spain_3.jpg", "nasa_barcelona_2.jpg", "nasa_barcelona_3.jpg", "nasa_iberian-peninsula_1.jpg", "nasa_iberian-peninsula_2.jpg", "ov_brussels-grand-place_2.jpg", "ov_catalan-referendum-2017-_1.jpg", "ov_congreso-de-los-diputado_1.jpg", "ov_congreso-de-los-diputado_2.jpg", "ov_congreso-de-los-diputado_3.jpg", "ov_parliament-of-catalonia_3.jpg", "ov_parliament-of-catalonia_4.jpg", "ov_perpignan_1.jpg", "ov_sagrada-familia_1.jpg", "ov_sagrada-familia_2.jpg", "ov_spanish-constitution-197_1.jpg", "ov_spanish-constitution-197_2.jpg", "toile.png"];
+function charger(f){return new Promise(r=>{const i=new Image();i.onload=()=>{let o=i;if(f.endsWith('.svg')){o=document.createElement('canvas');o.width=1280;o.height=960;o.getContext('2d').drawImage(i,0,0,1280,960)}IMG[f.split('.')[0]]=o;r()};i.onerror=()=>{console.error('image '+f);r()};i.src='medias/'+f})}
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3), easeIO=x=>x<0?0:x>1?1:x*x*(3-2*x);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), lerp=(a,b,x)=>a+(b-a)*x;
+function zoomFlou(lt,f,cy=860){const a=ease(lt/.35);ctx.save();ctx.globalAlpha=a;const s=lerp(1.3,1,a);ctx.translate(W/2,cy);ctx.scale(s,s);ctx.translate(-W/2,-cy);ctx.filter=`blur(${(1-a)*9}px)`;f();ctx.restore()}
+function tremble(lt){const k=Math.exp(-lt/.18);return [Math.sin(lt*90)*22*k,Math.cos(lt*77)*16*k]}
+function flash(lt){const a=Math.exp(-lt/.07)*.7;if(a>.01){ctx.fillStyle=`rgba(255,240,210,${a})`;ctx.fillRect(0,0,W,H)}}
+function grosChiffre(txt,lt,y=760,taille=300,coul=OR,sous=null){if(lt<0)return;const [dx,dy]=tremble(lt);zoomFlou(lt,()=>{ctx.save();ctx.translate(dx,dy);
+  ctx.font=`${taille}px "Abril Fatface"`;const w=ctx.measureText(txt).width;if(w>W-140){taille*=(W-140)/w;ctx.font=`${taille}px "Abril Fatface"`}
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=14;ctx.strokeStyle='rgba(20,10,4,.85)';ctx.strokeText(txt,W/2,y);ctx.shadowColor=coul;ctx.shadowBlur=35;ctx.fillStyle=coul;ctx.fillText(txt,W/2,y);ctx.shadowBlur=0;
+  if(sous){ctx.font='52px "Archivo Black"';ctx.lineWidth=10;ctx.strokeText(sous,W/2,y+taille*.62);ctx.fillStyle=CR;ctx.fillText(sous,W/2,y+taille*.62)}ctx.restore()},y);flash(lt)}
+function titre(txt,lt,y=330,taille=92){if(lt<0)return;zoomFlou(lt,()=>{ctx.font=`${taille}px "DM Serif Display"`;ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=12;ctx.strokeStyle='rgba(20,10,4,.8)';
+  txt.split('\n').forEach((l,i)=>{ctx.strokeText(l,W/2,y+i*taille*1.1);ctx.fillStyle=OR;ctx.shadowColor='rgba(229,181,71,.5)';ctx.shadowBlur=20;ctx.fillText(l,W/2,y+i*taille*1.1);ctx.shadowBlur=0});ctx.textAlign='left'},y)}
+function mot(txt,lt,y,taille=96,coul=CR){if(lt<0)return;zoomFlou(lt,()=>{ctx.font=`${taille}px "Archivo Black"`;ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=14;ctx.strokeStyle='rgba(15,8,3,.9)';
+  txt.split('\n').forEach((l,i)=>{ctx.strokeText(l,W/2,y+i*taille*1.05);ctx.fillStyle=coul;ctx.fillText(l,W/2,y+i*taille*1.05)});ctx.textAlign='left'},y)}
+function tampon(txt,lt,x,y,coul=RG,rot=-.18){if(lt<0)return;const a=ease(lt/.18);ctx.save();ctx.translate(x,y);ctx.rotate(rot);const s=lerp(2.4,1,a);ctx.scale(s,s);ctx.globalAlpha=a*.92;
+  ctx.font='92px "Archivo Black"';const w=ctx.measureText(txt).width+60;ctx.strokeStyle=coul;ctx.lineWidth=10;ctx.strokeRect(-w/2,-68,w,136);ctx.lineWidth=3;ctx.strokeRect(-w/2+14,-54,w-28,108);
+  ctx.fillStyle=coul;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,0,6);ctx.restore()}
+function mention(txt,y,coul=CR){ctx.font='bold 32px "Space Mono"';ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=8;ctx.strokeStyle='rgba(10,6,2,.9)';ctx.strokeText(txt,W/2,y);ctx.fillStyle=coul;ctx.fillText(txt,W/2,y);ctx.textAlign='left'}
+function avion(x,y,s,rot=0){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(s,s);ctx.fillStyle='#1a120a';ctx.shadowColor=OR;ctx.shadowBlur=25;ctx.beginPath();ctx.moveTo(-90,-8);ctx.lineTo(80,-8);ctx.quadraticCurveTo(100,0,80,8);ctx.lineTo(-90,8);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(-10,-6);ctx.lineTo(-40,-75);ctx.lineTo(-20,-75);ctx.lineTo(25,-6);ctx.fill();ctx.beginPath();ctx.moveTo(-10,6);ctx.lineTo(-40,75);ctx.lineTo(-20,75);ctx.lineTo(25,6);ctx.fill();
+  ctx.beginPath();ctx.moveTo(-85,-6);ctx.lineTo(-100,-35);ctx.lineTo(-88,-35);ctx.lineTo(-70,-6);ctx.fill();ctx.restore()}
+function missile(x0,y0,x1,y1,lt,d=.7){if(lt<0)return false;const a=clamp(lt/d,0,1);ctx.save();ctx.strokeStyle=CR;ctx.lineWidth=6;ctx.shadowColor='#fff';ctx.shadowBlur=30;ctx.beginPath();
+  for(let i=0;i<=20;i++){const b=a*i/20;ctx.lineTo(lerp(x0,x1,b),lerp(y0,y1,b)-Math.sin(b*Math.PI)*160)}ctx.stroke();ctx.restore();return a>=1}
+function eclat(x,y,lt){if(lt<0||lt>.8)return;const r=lerp(20,240,ease(lt/.5)),a=1-lt/.8;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,250,220,${a})`);g.addColorStop(.4,`rgba(229,181,71,${a*.8})`);g.addColorStop(1,'rgba(214,44,48,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
+function sepia(a){if(a<=0)return;ctx.save();ctx.globalCompositeOperation='color';ctx.globalAlpha=a;ctx.fillStyle='#8a6a3a';ctx.fillRect(0,0,W,H);ctx.restore()}
+
+
+// ---------- visuels
+// img(nom) : image chargée depuis medias/ (nom de fichier sans extension) ; repli sur la première image si absente
+function img(nom){if(IMG[nom])return IMG[nom];if(nom)console.error('image absente : '+nom);return Object.entries(IMG).find(([k])=>k!='toile'&&!k.startsWith('drapeau_'))[1]}
+// plein écran recadré (images verticales, carrées, cartes) avec poussée nette
+function plein(nom,u,c0=[.5,.5,1],c1=null){const im=img(nom);c1=c1||[c0[0],c0[1],c0[2]*.82];const k=easeIO(u);
+  let hh=lerp(c0[2],c1[2],k)*im.height,ww=hh*W/H;if(ww>im.width){ww=im.width;hh=ww*H/W}
+  const cx=lerp(c0[0],c1[0],k)*im.width,cy=lerp(c0[1],c1[1],k)*im.height;ctx.drawImage(im,clamp(cx-ww/2,0,im.width-ww),clamp(cy-hh/2,0,im.height-hh),ww,hh,0,0,W,H)}
+// tableau encadré : image paysage entière dans un cadre doré, fond = même image floutée
+function cadre(nom,u,y=760,derive=1){const im=img(nom);
+  ctx.save();ctx.filter='blur(26px) brightness(.38) sepia(.35)';const hh=im.height,ww=hh*W/H;ctx.drawImage(im,(im.width-ww)/2,0,ww,hh,-60,-60,W+120,H+120);ctx.restore();
+  const s=lerp(1,1.09,easeIO(u)),k=Math.min(980/im.width,1120/im.height),w=im.width*k*s,h=im.height*k*s,x=W/2-w/2+derive*lerp(-12,12,u),yy=y-h/2;
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=50;ctx.fillStyle='#000';ctx.fillRect(x-26,yy-26,w+52,h+52);ctx.restore();
+  const g=ctx.createLinearGradient(x-26,yy-26,x+w+26,yy+h+26);g.addColorStop(0,'#7a5a1c');g.addColorStop(.3,'#e8c66a');g.addColorStop(.55,'#8f6a22');g.addColorStop(.8,'#f0d27a');g.addColorStop(1,'#6b4c15');
+  ctx.fillStyle=g;ctx.fillRect(x-26,yy-26,w+52,h+52);ctx.strokeStyle='#3a2a0a';ctx.lineWidth=3;ctx.strokeRect(x-26,yy-26,w+52,h+52);ctx.strokeRect(x-8,yy-8,w+16,h+16);
+  ctx.drawImage(im,x,yy,w,h)}
+// drapeau qui flotte (SVG officiel flag-icons)
+function drapeau(code,x,y,w,t){const im=img('drapeau_'+code),h=w*.75,n=48;
+  for(let i=0;i<n;i++){const v=i/n,dy=Math.sin(v*6-t*5)*16*v,sh=.13*Math.cos(v*6-t*5)*v;ctx.drawImage(im,v*im.width,0,im.width/n+1,im.height,x+v*w,y+dy,w/n+1,h);
+    ctx.fillStyle=sh>0?`rgba(0,0,0,${sh*1.5})`:`rgba(255,240,200,${-sh})`;ctx.fillRect(x+v*w,y+dy,w/n+1,h)}
+  ctx.save();ctx.globalCompositeOperation='overlay';ctx.globalAlpha=.35;ctx.drawImage(IMG.toile,x,y,w,h);ctx.restore()}
+function fondDrapeau(nom){ctx.save();ctx.filter='blur(30px) brightness(.3) sepia(.5)';const im=img(nom);ctx.drawImage(im,0,0,im.width,im.height,-100,-100,W+200,H+200);ctx.restore()}
+function fondRouge(nom){ctx.save();ctx.filter='blur(22px) brightness(.5) sepia(.6)';const im=img(nom);ctx.drawImage(im,0,0,im.width,im.height,-80,-80,W+160,H+160);ctx.restore();
+  ctx.save();ctx.globalCompositeOperation='multiply';const g=ctx.createLinearGradient(0,0,W*.3,H);g.addColorStop(0,'#9a1a20');g.addColorStop(1,'#3a070b');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore()}
+function sepiaTon(a){if(a<=0)return;ctx.save();ctx.globalCompositeOperation='color';ctx.globalAlpha=a;ctx.fillStyle='#8a6a3a';ctx.fillRect(0,0,W,H);ctx.restore()}
+function rewind(lt){const a=clamp(1-lt/.6,0,1);if(a<=0)return;const r=rng(Math.floor(lt*FPS)+1);
+  for(let b=0;b<12;b++){const y=Math.floor(r()*H),h=10+Math.floor(r()*50),dx=Math.floor((r()-.5)*150*a);ctx.drawImage(ctx.canvas,0,y,W,h,dx,y,W,h)}
+  for(let y=0;y<H;y+=6){ctx.fillStyle=`rgba(0,0,0,${.16*a})`;ctx.fillRect(0,y,W,2)}ctx.font='bold 60px "Space Mono"';ctx.fillStyle=`rgba(255,255,255,${a})`;ctx.fillText('◀◀ REWIND',90,400)}
+function finition(t){ctx.save();ctx.globalCompositeOperation='overlay';ctx.globalAlpha=.28;ctx.drawImage(IMG.toile,0,0);ctx.restore();
+  const v=ctx.createRadialGradient(W/2,H*.45,320,W/2,H*.45,1250);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(10,6,2,.68)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+  const g=ctx.createLinearGradient(0,1050,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(0,0,0,.5)');g.addColorStop(1,'rgba(0,0,0,.6)');ctx.fillStyle=g;ctx.fillRect(0,1050,W,H-1050);
+  ctx.strokeStyle='rgba(229,181,71,.5)';ctx.lineWidth=3;ctx.strokeRect(34,34,W-68,H-68)}
+function particules(t){const r=rng(42);for(let i=0;i<40;i++){const x0=r()*W,y0=r()*H,v=15+r()*40,ph=r()*6.28,sz=1+r()*2.4;
+  const x=(x0+Math.sin(t*.5+ph)*30)%W,y=((y0-t*v)%H+H)%H;ctx.globalAlpha=.12+.3*Math.abs(Math.sin(t*1.3+ph));ctx.fillStyle=OR;ctx.beginPath();ctx.arc(x,y,sz,0,7);ctx.fill()}ctx.globalAlpha=1}
+
+// ---------- plans
+const P=[];const plan=(t0,f,o={})=>P.push({t0,f,...o});
+const CO=[.5,.5,.95];
+plan(0.0,(lt,u)=>{plein('ov_catalan-referendum-2017-_1',u,[.5,.5,.7],[.5,.5,.9]);grosChiffre('2,3 MILLIONS',lt,380,170,OR,'DE VOTES')});
+plan(1.1,(lt,u)=>{cadre('ov_parliament-of-catalonia_3',u,760);mention('PARLEMENT DE CATALOGNE, BARCELONE',1180,OR)});
+plan(2.4,(lt,u)=>{plein('c_madrid_barcelone',u,CO,[.5,.5,.7]);mot('JAMAIS\nRECONNUS',lt,300,130,RG)});
+plan(3.5,(lt,u)=>{cadre('ov_congreso-de-los-diputado_2',u,760);mot('PAR MADRID',lt,300,130,OR);mention('CONGRÈS DES DÉPUTÉS, MADRID',1180,OR)});
+plan(4.7,(lt,u)=>{fondRouge('loc_madrid-spain_1');grosChiffre('1ER OCT.',lt,760,230,OR,'2017')});
+plan(6.0,(lt,u)=>{plein('c_catalogne',u,CO,[.52,.55,.7]);mot('LA CATALOGNE',lt,300,120,OR)});
+plan(7.2,(lt,u)=>{plein('nasa_barcelona_3',u,CO,[.5,.5,.7]);mot('VOTE',lt,300,150,OR);mention('BARCELONE VUE DE L\'ESPACE',1180,OR)});
+plan(8.3,(lt,u,t)=>{fondDrapeau('nasa_barcelona_3');drapeau('es-ct',90,560,900,t);mot('INDÉPENDANCE',lt,300,110,OR)});
+plan(9.8,(lt,u)=>{fondRouge('ov_congreso-de-los-diputado_1');grosChiffre('29 NOV.',lt,760,230,OR,'2026')});
+plan(11.0,(lt,u,t)=>{fondDrapeau('nasa_iberian-peninsula_2');drapeau('es',90,560,900,t);mot('LA DROITE',lt,300,140,OR)});
+plan(12.2,(lt,u)=>{cadre('ov_congreso-de-los-diputado_3',u,760);mot('GAGNE\nLES ÉLECTIONS',lt,300,110,OR)});
+plan(13.5,(lt,u)=>{fondRouge('ov_congreso-de-los-diputado_3');grosChiffre('186',lt,760,330,OR,'SIÈGES')});
+plan(14.7,(lt,u)=>{cadre('ov_congreso-de-los-diputado_1',u,760);grosChiffre('SUR 350',lt,330,170,CR)});
+plan(15.9,(lt,u)=>{plein('c_espagne',u,CO,[.6,.45,.7]);mention('PP + VOX : MAJORITÉ ABSOLUE',1180,OR)});
+plan(16.7,(lt,u)=>{plein('c_europe',u,CO,[.45,.6,.7]);mot('POURQUOI ?',lt,300,140,OR)});
+plan(17.8,(lt,u)=>{plein('nasa_iberian-peninsula_1',u,CO,[.55,.5,.7]);mot('ÇA TE\nCONCERNE',lt,300,120,OR)});
+plan(18.8,(lt,u)=>{fondRouge('loc_barcelona-spain_3');grosChiffre('8 MILLIONS',lt,760,180,OR,'DE CATALANS')});
+plan(20.1,(lt,u)=>{plein('c_frontiere',u,CO,[.6,.4,.7]);mot('COLLÉS\nÀ LA FRANCE',lt,300,120,OR)});
+plan(21.1,(lt,u)=>{cadre('ov_perpignan_1',u,760);mention('PERPIGNAN, CÔTÉ FRANÇAIS',1180,OR)});
+plan(22.1,(lt,u)=>{cadre('loc_barcelona-spain_1',u,760);sepiaTon(.7);titre('Remontons\nle temps',lt,260,84)},{rewind:true});
+plan(23.8,(lt,u)=>{fondRouge('loc_barcelona-spain_1');grosChiffre('11 SEPT.',lt,760,230,OR,'1714')});
+plan(25.0,(lt,u)=>{plein('c_madrid_barcelone',u,[.62,.45,.7],[.7,.42,.5]);sepiaTon(.5);mention('LE SIÈGE DE BARCELONE',1180,OR)});
+plan(25.9,(lt,u)=>{cadre('loc_barcelona-spain_2',u,760);sepiaTon(.4);mot('BARCELONE\nTOMBE',lt,300,120,RG)});
+plan(26.9,(lt,u)=>{plein('c_espagne',u,[.45,.5,.7],[.45,.5,.55]);sepiaTon(.5);mot('PHILIPPE V',lt,300,140,OR);mention('ROI D\'ESPAGNE DE 1700 À 1746',1180,OR)});
+plan(27.8,(lt,u)=>{fondRouge('loc_madrid-spain_3');grosChiffre('1939',lt,760,330,OR)});
+plan(28.9,(lt,u)=>{cadre('loc_madrid-spain_1',u,760);sepiaTon(.5);mot('FRANCO',lt,300,150,RG);mention('MADRID, CAPITALE DU RÉGIME',1180,OR)});
+plan(30.0,(lt,u)=>{cadre('loc_madrid-spain_2',u,760);sepiaTon(.5);tampon('CATALAN\nINTERDIT',lt-.1,W/2,1000,RG,-.1)});
+plan(31.1,(lt,u)=>{plein('loc_madrid-spain_3',u,[.5,.5,.7],[.5,.5,.55]);sepiaTon(.5);mot('DE LA VIE\nPUBLIQUE',lt,300,120,OR)});
+plan(32.0,(lt,u)=>{fondRouge('loc_barcelona-spain_2');grosChiffre('1979',lt,760,330,OR)});
+plan(33.3,(lt,u)=>{cadre('ov_parliament-of-catalonia_4',u,760);mot('L\'AUTONOMIE',lt,300,130,OR);mention('PALAIS DU PARLEMENT DE CATALOGNE',1180,OR)});
+plan(34.4,(lt,u)=>{plein('ov_parliament-of-catalonia_3',u,CO,[.5,.45,.7]);mot('REVIENT',lt,300,150,OR)});
+plan(35.4,(lt,u)=>{fondRouge('ov_sagrada-familia_2');grosChiffre('2017',lt,760,330,OR)});
+plan(36.4,(lt,u)=>{plein('ov_sagrada-familia_2',u,CO,[.5,.5,.7]);mot('RÉFÉRENDUM',lt,300,120,OR);tampon('INTERDIT',lt-.2,W/2,1000,RG,-.1)});
+plan(37.8,(lt,u)=>{fondRouge('ov_sagrada-familia_1');grosChiffre('43 %',lt,760,300,OR,'DE PARTICIPATION')});
+plan(39.0,(lt,u)=>{plein('ov_sagrada-familia_1',u,CO,[.5,.5,.7]);mention('LES UNIONISTES BOYCOTTENT LE VOTE',1180,OR)});
+plan(40.2,(lt,u)=>{plein('c_exil',u,[.5,.75,.7],[.5,.3,.7]);mot('PUIGDEMONT',lt,300,120,OR)});
+plan(41.3,(lt,u)=>{cadre('ov_brussels-grand-place_2',u,760);mot('S\'EXILE',lt,300,150,RG);mention('BRUXELLES, GRAND-PLACE',1180,OR)});
+plan(42.5,(lt,u,t)=>{fondDrapeau('ov_parliament-of-catalonia_4');drapeau('es-ct',90,560,900,t);mot('LES INDÉPEN-\nDANTISTES',lt,300,110,OR)});
+plan(43.7,(lt,u)=>{plein('c_catalogne',u,[.5,.5,.7],[.5,.5,.55]);mot('UN PEUPLE',lt,300,140,OR)});
+plan(44.8,(lt,u)=>{plein('nasa_barcelona_2',u,CO,[.5,.5,.7]);mot('LE DROIT\nDE CHOISIR',lt,300,120,OR)});
+plan(46.2,(lt,u,t)=>{fondDrapeau('nasa_barcelona_2');drapeau('es',90,560,900,t);mot('MADRID',lt,300,150,OR)});
+plan(47.3,(lt,u)=>{cadre('ov_spanish-constitution-197_1',u,760);mot('LA CONSTITUTION',lt,300,110,OR);mention('MONUMENT À LA CONSTITUTION DE 1978, MADRID',1180,OR)});
+plan(48.4,(lt,u)=>{plein('ov_spanish-constitution-197_2',u,CO,[.5,.5,.7]);mot('INDIVISIBLE',lt,300,120,RG)});
+plan(49.4,(lt,u)=>{fondRouge('ov_spanish-constitution-197_2');tampon('UNITÉ\nINDISSOLUBLE',lt-.1,W/2,900,RG,-.1);mention('ARTICLE 2 DE LA CONSTITUTION',1180,OR)});
+plan(50.4,(lt,u)=>{fondRouge('ov_spanish-constitution-197_1');mot('LA DROITE',lt,700,150,OR)});
+plan(51.4,(lt,u)=>{fondRouge('nasa_iberian-peninsula_2');grosChiffre('2024',lt,760,330,OR,'L\'AMNISTIE')});
+plan(52.7,(lt,u)=>{cadre('loc_barcelona-spain_3',u,760);tampon('UNE FAUTE',lt-.1,W/2,1000,RG,-.1)});
+plan(54.0,(lt,u)=>{plein('c_europe',u,[.45,.6,.7],[.4,.65,.5]);mot('AUJOURD\'HUI',lt,300,130,OR)});
+plan(55.2,(lt,u)=>{plein('c_exil',u,[.5,.3,.7],[.5,.75,.7]);mot('PUIGDEMONT\nPEUT RENTRER',lt,300,110,OR)});
+plan(56.4,(lt,u)=>{cadre('ov_brussels-grand-place_2',u,760);mention('MANDAT D\'ARRÊT LEVÉ EN OCTOBRE 2026',1180,OR)});
+plan(57.4,(lt,u)=>{plein('c_frontiere',u,[.4,.6,.7],[.4,.6,.5]);mot('MAIS FACE À',lt,300,130,OR)});
+plan(58.3,(lt,u)=>{cadre('ov_congreso-de-los-diputado_2',u,760);mot('UN NOUVEAU\nPOUVOIR',lt,300,120,RG)});
+plan(59.5,(lt,u)=>{plein('nasa_iberian-peninsula_1',u,[.55,.5,.7],[.55,.5,.5]);mot('LA QUESTION',lt,300,130,OR)});
+plan(60.6,(lt,u)=>{cadre('loc_madrid-spain_2',u,760);mot('RESTE\nOUVERTE',lt,300,130,OR)});
+plan(61.5,(lt,u)=>{plein('ov_catalan-referendum-2017-_1',u,[.5,.5,.9],[.5,.5,.7]);grosChiffre('2,3 MILLIONS',lt,380,170,OR,'DE VOTES')});
+
+
+// ---------- sous-titres
+const CLES_OR=["2,3", "MILLIONS", "VOTES", "MADRID", "1ER", "OCTOBRE", "2017", "CATALOGNE", "INDÉPENDANCE", "29", "NOVEMBRE", "DROITE", "ÉLECTIONS", "ESPAGNE", "186", "350", "CONCERNE", "HUIT", "CATALANS", "FRANCE", "TEMPS", "11", "SEPTEMBRE", "1714", "BARCELONE", "PHILIPPE", "1939", "FRANCO", "CATALAN", "1979", "L'AUTONOMIE", "43", "PARTICIPATION", "PUIGDEMONT", "PEUPLE", "DROIT", "CHOISIR", "CONSTITUTION", "2024", "AUJOURD'HUI", "RENTRER", "NOUVEAU", "POUVOIR", "QUESTION", "OUVERTE"];
+const CLES_RG=["JAMAIS", "RECONNUS", "TOMBE", "CHASSE", "INTERDIT", "S'EXILE", "INDIVISIBLE", "L'AMNISTIE", "FAUTE"];
+const PUNCH=MOTS.filter(m=>{const u=m[2].toUpperCase();return CLES_RG.some(k=>u.includes(k))||CLES_OR.some(k=>u.includes(k))}).map(m=>m[0]);
+function punch(t){let z=0;for(const k of PUNCH)if(k<=t&&t-k<.3)z=Math.max(z,Math.exp(-(t-k)/.1));return 1+.045*z}
+function sousTitre(t){let m=null;for(const x of MOTS){if(t>=x[0]-.03&&t<x[1]+.12)m=x}if(!m)return;
+  const txt=m[2].toUpperCase().replace(/[.,:;?!](?!\d)/g,'').trim();const lt=t-m[0];const s=lerp(1.3,1,ease(lt/.08));
+  const cle=CLES_RG.some(k=>txt.includes(k))?RG:CLES_OR.some(k=>txt.includes(k))?OR:null;
+  ctx.save();ctx.translate(W/2,1320);ctx.scale(s,s);let taille=104;ctx.font=`${taille}px "Archivo Black"`;let w=ctx.measureText(txt).width;if(w>860){taille*=860/w;ctx.font=`${taille}px "Archivo Black"`;w=860}
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=16;ctx.strokeStyle='#000';ctx.strokeText(txt,0,0);ctx.fillStyle=cle||'#fff';ctx.fillText(txt,0,0);
+  if(cle){ctx.fillStyle=cle;ctx.fillRect(-w/2,taille*.52,w,10)}ctx.restore()}
+
+// ---------- transitions variées (2 à 4 images)
+function rendu(t){const pi=P.reduce((a,p,i)=>t>=p.t0?i:a,0),p=P[pi],lt=t-p.t0,fin=(P[pi+1]?P[pi+1].t0:DUREE),u=lt/(fin-p.t0);
+  const N=4,dt=t-p.t0,tr=pi>0&&dt<N/FPS?{type:(pi*7)%5,k:1-dt/(N/FPS)}:null;
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.filter='none';ctx.globalAlpha=1;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  const z=punch(t);ctx.translate(W/2,H/2);ctx.scale(z,z);
+  if(tr&&tr.type==0){const s=1+tr.k*.45;ctx.scale(s,s);ctx.filter=`blur(${tr.k*8}px)`}
+  if(tr&&tr.type==1){ctx.translate(-tr.k*W*.35,0);ctx.filter=`blur(${tr.k*16}px)`}
+  if(tr&&tr.type==4){ctx.translate(tr.k*W*.25,0);ctx.rotate(tr.k*.04)}
+  ctx.translate(-W/2,-H/2);p.f(lt,u,t);ctx.restore();
+  if(tr&&tr.type==2){ctx.fillStyle=`rgba(255,235,190,${tr.k*.75})`;ctx.fillRect(0,0,W,H)}
+  if(tr&&tr.type==3){ctx.fillStyle=`rgba(0,0,0,${tr.k*.85})`;ctx.fillRect(0,0,W,H)}
+  if(p.rewind)rewind(lt);
+  particules(t);finition(t);sousTitre(t)}
+window.PRET=(async()=>{await Promise.all(FICHIERS.map(charger));for(const f of ['300px "Abril Fatface"','100px "Archivo Black"','92px "DM Serif Display"','26px "Space Mono"','bold 60px "Space Mono"'])await document.fonts.load(f,'ÉÀ0123');await document.fonts.ready;rendu(0);return true})();
+window.seek=async t=>{await window.PRET;rendu(Math.min(t,DUREE-1/FPS))};
+</script></body></html>

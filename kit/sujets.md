@@ -35,3 +35,4 @@ C'est la seule source pour choisir un sujet (voir kit/TACHE.md, étape b). Ce fi
 | 024 | S074 | Corée : 73 ans sans traité de paix | 2026-11-28 |
 | 025 | S080 | Malouines : 3 662 habitants, deux pays et du pétrole | 2026-11-29 |
 | 026 | S028 | Irak : 140 000 habitants chassés, l'État face aux milices | 2026-11-30 |
+| 027 | S046 | Catalogne : 2,3 millions de votes jamais reconnus | 2026-12-01 |
