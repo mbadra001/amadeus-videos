@@ -36,3 +36,4 @@ C'est la seule source pour choisir un sujet (voir kit/TACHE.md, étape b). Ce fi
 | 025 | S080 | Malouines : 3 662 habitants, deux pays et du pétrole | 2026-11-29 |
 | 026 | S028 | Irak : 140 000 habitants chassés, l'État face aux milices | 2026-11-30 |
 | 027 | S046 | Catalogne : 2,3 millions de votes jamais reconnus | 2026-12-01 |
+| 028 | S026 | Liban : 1932, le dernier recensement | 2026-12-02 |
