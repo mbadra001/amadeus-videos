@@ -38,3 +38,4 @@ C'est la seule source pour choisir un sujet (voir kit/TACHE.md, étape b). Ce fi
 | 027 | S046 | Catalogne : 2,3 millions de votes jamais reconnus | 2026-12-01 |
 | 028 | S026 | Liban : 1932, le dernier recensement | 2026-12-02 |
 | 029 | S073 | Cuba : 64 ans d'embargo | 2026-12-03 |
+| 030 | S024 | Soudan : 34 millions de personnes à secourir | 2026-12-04 |

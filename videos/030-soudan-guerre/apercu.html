@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Soudan : 34 millions de personnes à secourir</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo+Black&family=DM+Serif+Display&family=Space+Mono:wght@400;700&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#0E0D0C;overflow:hidden}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,FPS=30;
+const OR='#E5B547',ORF='#A07828',CR='#F0E8D6',RG='#D62C30',GR='#78746C';
+window.DUREE=63.24;
+const MOTS=[[0.1, 0.312, "Près"], [0.325, 0.437, "de"], [0.45, 1.212, "34 millions"], [1.225, 1.35, "de"], [1.362, 1.775, "Soudanais"], [1.787, 1.875, "ont"], [1.887, 2.225, "besoin"], [2.237, 2.487, "d'aide"], [2.5, 2.687, "pour"], [2.7, 3.362, "survivre"], [4.225, 4.45, "Le"], [4.462, 5.162, "2 décembre"], [5.5, 5.575, "les"], [5.587, 5.95, "Émirats"], [5.962, 6.2, "quittent"], [6.212, 6.325, "le"], [6.337, 6.737, "Quad"], [7.012, 7.087, "le"], [7.1, 7.325, "groupe"], [7.337, 7.437, "de"], [7.45, 7.987, "médiation"], [8.0, 8.162, "sur"], [8.175, 8.275, "la"], [8.287, 8.725, "guerre"], [9.587, 9.937, "Selon"], [9.95, 10.312, "l'ONU"], [10.65, 10.762, "c'est"], [10.775, 10.875, "la"], [10.887, 11.05, "plus"], [11.062, 11.312, "grande"], [11.325, 11.587, "crise"], [11.6, 12.1, "humanitaire"], [12.112, 12.175, "au"], [12.187, 12.512, "monde"], [12.85, 13.837, "8,6 millions"], [13.85, 13.962, "de"], [13.975, 14.587, "déplacés"], [15.45, 15.662, "Le"], [15.675, 15.987, "Soudan"], [16.0, 16.262, "borde"], [16.275, 16.375, "la"], [16.387, 16.575, "mer"], [16.587, 16.962, "Rouge"], [17.275, 17.412, "la"], [17.425, 17.625, "route"], [17.637, 17.737, "de"], [17.75, 17.862, "vos"], [17.875, 18.637, "marchandises"], [19.5, 19.975, "Retour"], [19.987, 20.037, "en"], [20.05, 20.612, "arrière"], [21.475, 22.7, "1956"], [22.9, 23.787, "indépendance"], [24.65, 24.875, "Puis"], [24.887, 25.025, "deux"], [25.037, 25.237, "guerres"], [25.25, 25.825, "Nord-Sud"], [26.687, 27.375, "2011"], [27.625, 27.762, "le"], [27.775, 27.975, "Sud"], [27.987, 28.212, "vote"], [28.225, 28.275, "à"], [28.287, 29.337, "98 %"], [29.35, 29.537, "pour"], [29.55, 30.175, "partir"], [31.05, 31.237, "Il"], [31.25, 31.625, "emporte"], [31.637, 31.737, "les"], [31.75, 31.937, "trois"], [31.95, 32.15, "quarts"], [32.162, 32.275, "du"], [32.287, 32.875, "pétrole"], [33.737, 34.675, "2019"], [34.937, 35.062, "le"], [35.075, 35.625, "dictateur"], [35.637, 35.887, "Omar"], [35.9, 36.375, "el-Béchir"], [36.387, 36.837, "tombe"], [37.7, 39.112, "15 avril 2023"], [39.437, 39.762, "l'armée"], [39.775, 39.9, "du"], [39.912, 40.337, "général"], [40.35, 40.662, "Burhan"], [40.675, 40.712, "et"], [40.725, 40.825, "les"], [40.837, 41.525, "paramilitaires"], [41.537, 41.65, "de"], [41.662, 42.137, "Hemedti"], [42.475, 42.6, "nés"], [42.612, 42.725, "des"], [42.737, 43.062, "milices"], [43.075, 43.187, "du"], [43.2, 43.737, "Darfour"], [43.962, 44.6, "s'affrontent"], [45.462, 45.85, "L'armée"], [45.862, 46.237, "accuse"], [46.25, 46.35, "les"], [46.362, 46.725, "Émirats"], [46.737, 47.062, "d'armer"], [47.075, 47.175, "les"], [47.187, 48.137, "paramilitaires"], [49.012, 49.212, "Les"], [49.225, 49.6, "Émirats"], [49.612, 49.975, "démentent"], [49.987, 50.05, "et"], [50.062, 50.437, "réclament"], [50.45, 50.525, "un"], [50.537, 51.062, "cessez-le-feu"], [51.075, 51.587, "immédiat"], [52.45, 52.65, "Les"], [52.662, 53.4, "paramilitaires"], [53.412, 53.625, "disent"], [53.637, 54.075, "combattre"], [54.087, 54.437, "l'ancien"], [54.45, 54.775, "régime"], [54.787, 55.525, "islamiste"], [56.387, 56.987, "Aujourd'hui"], [57.287, 57.887, "Washington"], [57.9, 58.275, "propose"], [58.287, 58.4, "une"], [58.412, 58.662, "trêve"], [58.675, 58.812, "de"], [58.825, 59.337, "60 à"], [59.35, 60.362, "90 jours"], [61.225, 61.375, "Et"], [61.387, 61.675, "pendant"], [61.687, 61.837, "ce"], [61.85, 62.087, "temps"], [62.35, 62.4, "au"], [62.412, 62.837, "Soudan"]];
+const ctx=document.getElementById('c').getContext('2d');
+const IMG={};
+const FICHIERS=["c_afrique.png", "c_darfour.png", "c_khartoum.png", "c_mer_rouge.png", "c_partition.png", "c_quad.png", "c_soudan.png", "cma_sudan_1.jpg", "cma_sudan_3.jpg", "drapeau_ae.svg", "drapeau_eg.svg", "drapeau_sa.svg", "drapeau_sd.svg", "drapeau_ss.svg", "drapeau_un.svg", "drapeau_us.svg", "loc_nile-river-sudan_1.jpg", "loc_nile-river-sudan_2.jpg", "loc_nile-river-sudan_3.jpg", "loc_omdurman_1.jpg", "loc_omdurman_2.jpg", "nasa_darfur_1.jpg", "nasa_darfur_2.jpg", "nasa_khartoum_3.jpg", "nasa_nile-confluence_1.jpg", "nasa_red-sea_1.jpg", "nasa_red-sea_2.jpg", "ov_abu-dhabi-skyline_1.jpg", "ov_container-ship-red-sea_2.jpg", "ov_darfur-refugee-camp_1.jpg", "ov_darfur-refugee-camp_2.jpg", "ov_darfur-refugee-camp_3.jpg", "ov_juba-south-sudan_2.jpg", "ov_khartoum-city-nile_1.jpg", "ov_khartoum-city-nile_2.jpg", "ov_khartoum-protest-2019_1.jpg", "ov_port-sudan_1.jpg", "ov_united-nations-security-_1.jpg", "ov_united-nations-security-_2.jpg", "toile.png", "wiki_sudanese-civil-war-2023p_1.jpg"];
+function charger(f){return new Promise(r=>{const i=new Image();i.onload=()=>{let o=i;if(f.endsWith('.svg')){o=document.createElement('canvas');o.width=1280;o.height=960;o.getContext('2d').drawImage(i,0,0,1280,960)}IMG[f.split('.')[0]]=o;r()};i.onerror=()=>{console.error('image '+f);r()};i.src='medias/'+f})}
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3), easeIO=x=>x<0?0:x>1?1:x*x*(3-2*x);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), lerp=(a,b,x)=>a+(b-a)*x;
+function zoomFlou(lt,f,cy=860){const a=ease(lt/.35);ctx.save();ctx.globalAlpha=a;const s=lerp(1.3,1,a);ctx.translate(W/2,cy);ctx.scale(s,s);ctx.translate(-W/2,-cy);ctx.filter=`blur(${(1-a)*9}px)`;f();ctx.restore()}
+function tremble(lt){const k=Math.exp(-lt/.18);return [Math.sin(lt*90)*22*k,Math.cos(lt*77)*16*k]}
+function flash(lt){const a=Math.exp(-lt/.07)*.7;if(a>.01){ctx.fillStyle=`rgba(255,240,210,${a})`;ctx.fillRect(0,0,W,H)}}
+function grosChiffre(txt,lt,y=760,taille=300,coul=OR,sous=null){if(lt<0)return;const [dx,dy]=tremble(lt);zoomFlou(lt,()=>{ctx.save();ctx.translate(dx,dy);
+  ctx.font=`${taille}px "Abril Fatface"`;const w=ctx.measureText(txt).width;if(w>W-140){taille*=(W-140)/w;ctx.font=`${taille}px "Abril Fatface"`}
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=14;ctx.strokeStyle='rgba(20,10,4,.85)';ctx.strokeText(txt,W/2,y);ctx.shadowColor=coul;ctx.shadowBlur=35;ctx.fillStyle=coul;ctx.fillText(txt,W/2,y);ctx.shadowBlur=0;
+  if(sous){ctx.font='52px "Archivo Black"';ctx.lineWidth=10;ctx.strokeText(sous,W/2,y+taille*.62);ctx.fillStyle=CR;ctx.fillText(sous,W/2,y+taille*.62)}ctx.restore()},y);flash(lt)}
+function titre(txt,lt,y=330,taille=92){if(lt<0)return;zoomFlou(lt,()=>{ctx.font=`${taille}px "DM Serif Display"`;ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=12;ctx.strokeStyle='rgba(20,10,4,.8)';
+  txt.split('\n').forEach((l,i)=>{ctx.strokeText(l,W/2,y+i*taille*1.1);ctx.fillStyle=OR;ctx.shadowColor='rgba(229,181,71,.5)';ctx.shadowBlur=20;ctx.fillText(l,W/2,y+i*taille*1.1);ctx.shadowBlur=0});ctx.textAlign='left'},y)}
+function mot(txt,lt,y,taille=96,coul=CR){if(lt<0)return;zoomFlou(lt,()=>{ctx.font=`${taille}px "Archivo Black"`;ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=14;ctx.strokeStyle='rgba(15,8,3,.9)';
+  txt.split('\n').forEach((l,i)=>{ctx.strokeText(l,W/2,y+i*taille*1.05);ctx.fillStyle=coul;ctx.fillText(l,W/2,y+i*taille*1.05)});ctx.textAlign='left'},y)}
+function tampon(txt,lt,x,y,coul=RG,rot=-.18){if(lt<0)return;const a=ease(lt/.18);ctx.save();ctx.translate(x,y);ctx.rotate(rot);const s=lerp(2.4,1,a);ctx.scale(s,s);ctx.globalAlpha=a*.92;
+  ctx.font='92px "Archivo Black"';const w=ctx.measureText(txt).width+60;ctx.strokeStyle=coul;ctx.lineWidth=10;ctx.strokeRect(-w/2,-68,w,136);ctx.lineWidth=3;ctx.strokeRect(-w/2+14,-54,w-28,108);
+  ctx.fillStyle=coul;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,0,6);ctx.restore()}
+function mention(txt,y,coul=CR){ctx.font='bold 32px "Space Mono"';ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=8;ctx.strokeStyle='rgba(10,6,2,.9)';ctx.strokeText(txt,W/2,y);ctx.fillStyle=coul;ctx.fillText(txt,W/2,y);ctx.textAlign='left'}
+function avion(x,y,s,rot=0){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(s,s);ctx.fillStyle='#1a120a';ctx.shadowColor=OR;ctx.shadowBlur=25;ctx.beginPath();ctx.moveTo(-90,-8);ctx.lineTo(80,-8);ctx.quadraticCurveTo(100,0,80,8);ctx.lineTo(-90,8);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(-10,-6);ctx.lineTo(-40,-75);ctx.lineTo(-20,-75);ctx.lineTo(25,-6);ctx.fill();ctx.beginPath();ctx.moveTo(-10,6);ctx.lineTo(-40,75);ctx.lineTo(-20,75);ctx.lineTo(25,6);ctx.fill();
+  ctx.beginPath();ctx.moveTo(-85,-6);ctx.lineTo(-100,-35);ctx.lineTo(-88,-35);ctx.lineTo(-70,-6);ctx.fill();ctx.restore()}
+function missile(x0,y0,x1,y1,lt,d=.7){if(lt<0)return false;const a=clamp(lt/d,0,1);ctx.save();ctx.strokeStyle=CR;ctx.lineWidth=6;ctx.shadowColor='#fff';ctx.shadowBlur=30;ctx.beginPath();
+  for(let i=0;i<=20;i++){const b=a*i/20;ctx.lineTo(lerp(x0,x1,b),lerp(y0,y1,b)-Math.sin(b*Math.PI)*160)}ctx.stroke();ctx.restore();return a>=1}
+function eclat(x,y,lt){if(lt<0||lt>.8)return;const r=lerp(20,240,ease(lt/.5)),a=1-lt/.8;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,250,220,${a})`);g.addColorStop(.4,`rgba(229,181,71,${a*.8})`);g.addColorStop(1,'rgba(214,44,48,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
+function sepia(a){if(a<=0)return;ctx.save();ctx.globalCompositeOperation='color';ctx.globalAlpha=a;ctx.fillStyle='#8a6a3a';ctx.fillRect(0,0,W,H);ctx.restore()}
+
+
+// ---------- visuels
+// img(nom) : image chargée depuis medias/ (nom de fichier sans extension) ; repli sur la première image si absente
+function img(nom){if(IMG[nom])return IMG[nom];if(nom)console.error('image absente : '+nom);return Object.entries(IMG).find(([k])=>k!='toile'&&!k.startsWith('drapeau_'))[1]}
+// plein écran recadré (images verticales, carrées, cartes) avec poussée nette
+function plein(nom,u,c0=[.5,.5,1],c1=null){const im=img(nom);c1=c1||[c0[0],c0[1],c0[2]*.82];const k=easeIO(u);
+  let hh=lerp(c0[2],c1[2],k)*im.height,ww=hh*W/H;if(ww>im.width){ww=im.width;hh=ww*H/W}
+  const cx=lerp(c0[0],c1[0],k)*im.width,cy=lerp(c0[1],c1[1],k)*im.height;ctx.drawImage(im,clamp(cx-ww/2,0,im.width-ww),clamp(cy-hh/2,0,im.height-hh),ww,hh,0,0,W,H)}
+// tableau encadré : image paysage entière dans un cadre doré, fond = même image floutée
+function cadre(nom,u,y=760,derive=1){const im=img(nom);
+  ctx.save();ctx.filter='blur(26px) brightness(.38) sepia(.35)';const hh=im.height,ww=hh*W/H;ctx.drawImage(im,(im.width-ww)/2,0,ww,hh,-60,-60,W+120,H+120);ctx.restore();
+  const s=lerp(1,1.09,easeIO(u)),k=Math.min(980/im.width,1120/im.height),w=im.width*k*s,h=im.height*k*s,x=W/2-w/2+derive*lerp(-12,12,u),yy=y-h/2;
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=50;ctx.fillStyle='#000';ctx.fillRect(x-26,yy-26,w+52,h+52);ctx.restore();
+  const g=ctx.createLinearGradient(x-26,yy-26,x+w+26,yy+h+26);g.addColorStop(0,'#7a5a1c');g.addColorStop(.3,'#e8c66a');g.addColorStop(.55,'#8f6a22');g.addColorStop(.8,'#f0d27a');g.addColorStop(1,'#6b4c15');
+  ctx.fillStyle=g;ctx.fillRect(x-26,yy-26,w+52,h+52);ctx.strokeStyle='#3a2a0a';ctx.lineWidth=3;ctx.strokeRect(x-26,yy-26,w+52,h+52);ctx.strokeRect(x-8,yy-8,w+16,h+16);
+  ctx.drawImage(im,x,yy,w,h)}
+// drapeau qui flotte (SVG officiel flag-icons)
+function drapeau(code,x,y,w,t){const im=img('drapeau_'+code),h=w*.75,n=48;
+  for(let i=0;i<n;i++){const v=i/n,dy=Math.sin(v*6-t*5)*16*v,sh=.13*Math.cos(v*6-t*5)*v;ctx.drawImage(im,v*im.width,0,im.width/n+1,im.height,x+v*w,y+dy,w/n+1,h);
+    ctx.fillStyle=sh>0?`rgba(0,0,0,${sh*1.5})`:`rgba(255,240,200,${-sh})`;ctx.fillRect(x+v*w,y+dy,w/n+1,h)}
+  ctx.save();ctx.globalCompositeOperation='overlay';ctx.globalAlpha=.35;ctx.drawImage(IMG.toile,x,y,w,h);ctx.restore()}
+function fondDrapeau(nom){ctx.save();ctx.filter='blur(30px) brightness(.3) sepia(.5)';const im=img(nom);ctx.drawImage(im,0,0,im.width,im.height,-100,-100,W+200,H+200);ctx.restore()}
+function fondRouge(nom){ctx.save();ctx.filter='blur(22px) brightness(.5) sepia(.6)';const im=img(nom);ctx.drawImage(im,0,0,im.width,im.height,-80,-80,W+160,H+160);ctx.restore();
+  ctx.save();ctx.globalCompositeOperation='multiply';const g=ctx.createLinearGradient(0,0,W*.3,H);g.addColorStop(0,'#9a1a20');g.addColorStop(1,'#3a070b');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore()}
+function sepiaTon(a){if(a<=0)return;ctx.save();ctx.globalCompositeOperation='color';ctx.globalAlpha=a;ctx.fillStyle='#8a6a3a';ctx.fillRect(0,0,W,H);ctx.restore()}
+function rewind(lt){const a=clamp(1-lt/.6,0,1);if(a<=0)return;const r=rng(Math.floor(lt*FPS)+1);
+  for(let b=0;b<12;b++){const y=Math.floor(r()*H),h=10+Math.floor(r()*50),dx=Math.floor((r()-.5)*150*a);ctx.drawImage(ctx.canvas,0,y,W,h,dx,y,W,h)}
+  for(let y=0;y<H;y+=6){ctx.fillStyle=`rgba(0,0,0,${.16*a})`;ctx.fillRect(0,y,W,2)}ctx.font='bold 60px "Space Mono"';ctx.fillStyle=`rgba(255,255,255,${a})`;ctx.fillText('◀◀ REWIND',90,400)}
+function finition(t){ctx.save();ctx.globalCompositeOperation='overlay';ctx.globalAlpha=.28;ctx.drawImage(IMG.toile,0,0);ctx.restore();
+  const v=ctx.createRadialGradient(W/2,H*.45,320,W/2,H*.45,1250);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(10,6,2,.68)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+  const g=ctx.createLinearGradient(0,1050,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(0,0,0,.5)');g.addColorStop(1,'rgba(0,0,0,.6)');ctx.fillStyle=g;ctx.fillRect(0,1050,W,H-1050);
+  ctx.strokeStyle='rgba(229,181,71,.5)';ctx.lineWidth=3;ctx.strokeRect(34,34,W-68,H-68)}
+function particules(t){const r=rng(42);for(let i=0;i<40;i++){const x0=r()*W,y0=r()*H,v=15+r()*40,ph=r()*6.28,sz=1+r()*2.4;
+  const x=(x0+Math.sin(t*.5+ph)*30)%W,y=((y0-t*v)%H+H)%H;ctx.globalAlpha=.12+.3*Math.abs(Math.sin(t*1.3+ph));ctx.fillStyle=OR;ctx.beginPath();ctx.arc(x,y,sz,0,7);ctx.fill()}ctx.globalAlpha=1}
+
+// ---------- plans
+const P=[];const plan=(t0,f,o={})=>P.push({t0,f,...o});
+const SD=[.5,.66,.6];
+plan(0.0,(lt,u)=>{plein('c_soudan',u,SD,[.5,.66,.5]);grosChiffre('34 M',lt,940,300,OR,"D'HUMAINS À AIDER")});
+plan(0.95,(lt,u)=>{plein('ov_darfur-refugee-camp_1',u,[.5,.45,1],[.5,.4,.85])});
+plan(1.9,(lt,u)=>{cadre('ov_darfur-refugee-camp_2',u,740);mot('SURVIVRE',lt,330,130,RG)});
+plan(3.0,(lt,u)=>{plein('nasa_darfur_1',u,[.5,.5,1],[.5,.5,.8])});
+plan(4.2,(lt,u)=>{fondRouge('nasa_darfur_1');grosChiffre('2 DÉC.',lt,700,260,OR)});
+plan(5.4,(lt,u,t)=>{fondDrapeau('ov_abu-dhabi-skyline_1');drapeau('ae',90,560,900,t);mot('ÉMIRATS',lt,330,120,OR)});
+plan(6.3,(lt,u)=>{plein('c_quad',u,[.5,.5,.9],[.55,.45,.6]);mot('LE QUAD',lt,330,120,OR)});
+plan(7.0,(lt,u)=>{cadre('ov_united-nations-security-_1',u,760);mention('ÉTATS-UNIS · ARABIE SAOUDITE · ÉGYPTE · ÉMIRATS',300,OR)});
+plan(8.0,(lt,u,t)=>{fondDrapeau('c_quad');drapeau('us',90,260,420,t);drapeau('sa',570,260,420,t+.6);drapeau('eg',330,640,420,t+1.2);tampon('SANS LES ÉMIRATS',lt-.5,W/2,1080,RG,-.1)});
+plan(9.2,(lt,u)=>{cadre('ov_united-nations-security-_2',u,760);mot('ONU',lt,330,140,OR)});
+plan(10.4,(lt,u)=>{cadre('wiki_sudanese-civil-war-2023p_1',u,760);mot('PLUS GRANDE\nCRISE AU MONDE',lt,300,90,CR)});
+plan(11.5,(lt,u)=>{plein('ov_darfur-refugee-camp_3',u,[.5,.5,1],[.5,.5,.8])});
+plan(12.6,(lt,u)=>{fondRouge('ov_darfur-refugee-camp_3');grosChiffre('8,6 M',lt,660,300,CR,'DE DÉPLACÉS')});
+plan(13.9,(lt,u)=>{plein('c_darfour',u,[.5,.5,.9],[.5,.55,.7]);mot('DÉPLACÉS',lt,330,120,RG)});
+plan(15.0,(lt,u)=>{plein('c_mer_rouge',u,[.5,.5,.9],[.55,.5,.7]);mot('MER ROUGE',lt,330,120,OR)});
+plan(16.1,(lt,u)=>{plein('nasa_red-sea_2',u,[.5,.5,1],[.5,.5,.8])});
+plan(17.2,(lt,u)=>{cadre('ov_container-ship-red-sea_2',u,760);mot('VOS\nMARCHANDISES',lt,300,100,OR)});
+plan(18.4,(lt,u)=>{plein('nasa_red-sea_1',u,[.5,.5,1],[.5,.55,.8])});
+plan(19.4,(lt,u)=>{cadre('loc_nile-river-sudan_2',u,760);sepiaTon(.7);titre('Retour en arrière',lt,300)},{rewind:true});
+plan(20.6,(lt,u)=>{cadre('loc_omdurman_2',u,760);sepiaTon(.6)});
+plan(21.4,(lt,u)=>{fondRouge('loc_nile-river-sudan_2');grosChiffre('1956',lt,720,330,OR)});
+plan(22.6,(lt,u,t)=>{fondDrapeau('loc_nile-river-sudan_1');drapeau('sd',90,560,900,t);sepiaTon(.3);mot('INDÉPENDANCE',lt,330,100,OR)});
+plan(23.7,(lt,u)=>{cadre('loc_nile-river-sudan_3',u,760);sepiaTon(.5)});
+plan(24.6,(lt,u)=>{plein('c_partition',u,[.5,.5,.9],[.5,.5,.7]);sepiaTon(.3);mot('DEUX GUERRES\nNORD-SUD',lt,300,96,RG)});
+plan(25.6,(lt,u)=>{cadre('cma_sudan_3',u,760);sepiaTon(.4);mention('1955-1972 · 1983-2005',300,OR)});
+plan(26.6,(lt,u)=>{fondRouge('c_partition');grosChiffre('2011',lt,720,330,OR)});
+plan(27.7,(lt,u,t)=>{fondDrapeau('ov_juba-south-sudan_2');drapeau('ss',90,560,900,t);mot('LE SUD',lt,330,120,OR)});
+plan(28.3,(lt,u)=>{plein('ov_juba-south-sudan_2',u,[.5,.45,1],[.5,.4,.8]);grosChiffre('98 %',lt,1000,280,OR,'POUR PARTIR')});
+plan(29.5,(lt,u,t)=>{fondDrapeau('nasa_khartoum_3');drapeau('sd',90,330,900,t);drapeau('ss',90,1010,900,t+1.0);mot('VS',lt,920,90,OR)});
+plan(30.6,(lt,u)=>{plein('nasa_nile-confluence_1',u,[.5,.5,1],[.5,.5,.8]);mot('PÉTROLE',lt,330,120,OR)});
+plan(31.6,(lt,u)=>{fondRouge('nasa_nile-confluence_1');grosChiffre('3/4',lt,660,320,OR,'DU PÉTROLE')});
+plan(32.8,(lt,u)=>{cadre('ov_port-sudan_1',u,760);sepiaTon(.3)});
+plan(33.7,(lt,u)=>{fondRouge('ov_khartoum-protest-2019_1');grosChiffre('2019',lt,720,330,OR)});
+plan(34.9,(lt,u)=>{plein('ov_khartoum-protest-2019_1',u,[.5,.5,1],[.5,.5,.8]);mot('DICTATEUR',lt,330,120,RG)});
+plan(35.9,(lt,u)=>{plein('c_khartoum',u,[.5,.5,.9],[.5,.5,.7]);titre('Omar el-Béchir',lt,280);tampon('TOMBE',lt-.5,W/2,800,RG,-.12)});
+plan(37.0,(lt,u)=>{cadre('loc_omdurman_1',u,760)});
+plan(37.7,(lt,u)=>{fondRouge('c_khartoum');grosChiffre('15 AVRIL\n2023',lt,700,220,OR)});
+plan(38.9,(lt,u)=>{plein('nasa_khartoum_3',u,[.5,.5,1],[.5,.5,.8])});
+plan(39.5,(lt,u)=>{cadre('cma_sudan_3',u,760);mot("L'ARMÉE\nGÉNÉRAL BURHAN",lt,300,90,OR)});
+plan(40.6,(lt,u)=>{cadre('ov_khartoum-city-nile_1',u,760);mot('PARAMILITAIRES',lt,300,96,RG)});
+plan(41.6,(lt,u)=>{plein('c_darfour',u,[.45,.5,.6],[.45,.5,.45]);titre('Hemedti',lt,280)});
+plan(42.6,(lt,u)=>{plein('nasa_darfur_2',u,[.5,.5,1],[.5,.5,.8]);mot('MILICES\nDU DARFOUR',lt,330,100,CR)});
+plan(43.9,(lt,u)=>{plein('ov_khartoum-city-nile_2',u,[.5,.5,1],[.5,.5,.8]);tampon('GUERRE',lt-.2,W/2,800,RG,-.12)});
+plan(45.0,(lt,u,t)=>{fondDrapeau('ov_abu-dhabi-skyline_1');drapeau('ae',90,560,900,t);mot('ACCUSÉS',lt,330,120,RG)});
+plan(46.2,(lt,u)=>{plein('c_afrique',u,[.5,.45,.7],[.55,.4,.5]);mot("D'ARMER",lt,330,120,RG)});
+plan(47.3,(lt,u)=>{cadre('wiki_sudanese-civil-war-2023p_1',u,760);mot('LES PARAMILITAIRES',lt,300,90,CR)});
+plan(48.8,(lt,u)=>{plein('c_mer_rouge',u,[.4,.55,.6],[.4,.55,.45]);tampon('DÉMENTENT',lt-.6,W/2,800,RG,-.12)});
+plan(50.0,(lt,u)=>{plein('ov_darfur-refugee-camp_2',u,[.5,.5,1],[.5,.5,.8]);mot('CESSEZ-LE-FEU',lt,330,100,OR)});
+plan(51.1,(lt,u)=>{cadre('loc_nile-river-sudan_1',u,760);mot('IMMÉDIAT',lt,300,120,OR)});
+plan(52.3,(lt,u)=>{cadre('loc_omdurman_1',u,760,-1);mot('PARAMILITAIRES',lt,300,96,RG)});
+plan(53.5,(lt,u)=>{plein('nasa_khartoum_3',u,[.45,.5,.7],[.45,.5,.55]);mot("L'ANCIEN RÉGIME",lt,330,96,OR)});
+plan(54.5,(lt,u)=>{cadre('loc_omdurman_2',u,760,-1);mot('ISLAMISTE',lt,300,120,CR)});
+plan(55.5,(lt,u)=>{plein('ov_port-sudan_1',u,[.5,.5,1],[.5,.5,.8])});
+plan(56.4,(lt,u,t)=>{fondDrapeau('ov_united-nations-security-_1');drapeau('us',90,560,900,t);titre("Aujourd'hui",lt,300)});
+plan(57.4,(lt,u)=>{cadre('ov_united-nations-security-_2',u,760,-1);mot('WASHINGTON',lt,300,110,OR)});
+plan(58.4,(lt,u)=>{fondRouge('ov_container-ship-red-sea_2');grosChiffre('60-90 J',lt,660,240,OR,'DE TRÊVE')});
+plan(59.8,(lt,u)=>{cadre('ov_darfur-refugee-camp_1',u,760);mot('TRÊVE ?',lt,300,130,OR)});
+plan(60.9,(lt,u)=>{plein('nasa_red-sea_1',u,[.5,.5,.9],[.5,.5,.75])});
+plan(61.9,(lt,u)=>{plein('c_soudan',u,[.5,.66,.72],SD);grosChiffre('34 M',lt-.2,940,300,OR)});
+
+
+// ---------- sous-titres
+const CLES_OR=["SOUDAN", "MILLIONS", "ÉMIRATS", "QUAD", "ONU", "1956", "2011", "2019", "2023", "PÉTROLE", "WASHINGTON", "TRÊVE"];
+const CLES_RG=["GUERRE", "DÉPLACÉS", "CRISE", "DICTATEUR", "AFFRONTENT", "ARMER", "DÉMENTENT", "SURVIVRE"];
+const PUNCH=MOTS.filter(m=>{const u=m[2].toUpperCase();return CLES_RG.some(k=>u.includes(k))||CLES_OR.some(k=>u.includes(k))}).map(m=>m[0]);
+function punch(t){let z=0;for(const k of PUNCH)if(k<=t&&t-k<.3)z=Math.max(z,Math.exp(-(t-k)/.1));return 1+.045*z}
+function sousTitre(t){let m=null;for(const x of MOTS){if(t>=x[0]-.03&&t<x[1]+.12)m=x}if(!m)return;
+  const txt=m[2].toUpperCase().replace(/[.,:;?!](?!\d)/g,'').trim();const lt=t-m[0];const s=lerp(1.3,1,ease(lt/.08));
+  const cle=CLES_RG.some(k=>txt.includes(k))?RG:CLES_OR.some(k=>txt.includes(k))?OR:null;
+  ctx.save();ctx.translate(W/2,1320);ctx.scale(s,s);let taille=104;ctx.font=`${taille}px "Archivo Black"`;let w=ctx.measureText(txt).width;if(w>860){taille*=860/w;ctx.font=`${taille}px "Archivo Black"`;w=860}
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=16;ctx.strokeStyle='#000';ctx.strokeText(txt,0,0);ctx.fillStyle=cle||'#fff';ctx.fillText(txt,0,0);
+  if(cle){ctx.fillStyle=cle;ctx.fillRect(-w/2,taille*.52,w,10)}ctx.restore()}
+
+// ---------- transitions variées (2 à 4 images)
+function rendu(t){const pi=P.reduce((a,p,i)=>t>=p.t0?i:a,0),p=P[pi],lt=t-p.t0,fin=(P[pi+1]?P[pi+1].t0:DUREE),u=lt/(fin-p.t0);
+  const N=4,dt=t-p.t0,tr=pi>0&&dt<N/FPS?{type:(pi*7)%5,k:1-dt/(N/FPS)}:null;
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.filter='none';ctx.globalAlpha=1;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  const z=punch(t);ctx.translate(W/2,H/2);ctx.scale(z,z);
+  if(tr&&tr.type==0){const s=1+tr.k*.45;ctx.scale(s,s);ctx.filter=`blur(${tr.k*8}px)`}
+  if(tr&&tr.type==1){ctx.translate(-tr.k*W*.35,0);ctx.filter=`blur(${tr.k*16}px)`}
+  if(tr&&tr.type==4){ctx.translate(tr.k*W*.25,0);ctx.rotate(tr.k*.04)}
+  ctx.translate(-W/2,-H/2);p.f(lt,u,t);ctx.restore();
+  if(tr&&tr.type==2){ctx.fillStyle=`rgba(255,235,190,${tr.k*.75})`;ctx.fillRect(0,0,W,H)}
+  if(tr&&tr.type==3){ctx.fillStyle=`rgba(0,0,0,${tr.k*.85})`;ctx.fillRect(0,0,W,H)}
+  if(p.rewind)rewind(lt);
+  particules(t);finition(t);sousTitre(t)}
+window.PRET=(async()=>{await Promise.all(FICHIERS.map(charger));for(const f of ['300px "Abril Fatface"','100px "Archivo Black"','92px "DM Serif Display"','26px "Space Mono"','bold 60px "Space Mono"'])await document.fonts.load(f,'ÉÀ0123');await document.fonts.ready;rendu(0);return true})();
+window.seek=async t=>{await window.PRET;rendu(Math.min(t,DUREE-1/FPS))};
+</script></body></html>
