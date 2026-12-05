@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Semi-conducteurs : 72,5 % du marché dans une seule entreprise</title>
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo+Black&family=DM+Serif+Display&family=Space+Mono:wght@400;700&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:#0E0D0C;overflow:hidden}canvas{display:block}</style>
+</head><body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+const W=1080,H=1920,FPS=30;
+const OR='#E5B547',ORF='#A07828',CR='#F0E8D6',RG='#D62C30',GR='#78746C';
+window.DUREE=63.59;
+const MOTS=[[0.1, 1.675, "72,5 %"], [1.687, 1.8, "du"], [1.812, 2.125, "marché"], [2.137, 2.512, "mondial"], [2.525, 2.65, "des"], [2.662, 2.887, "puces"], [2.9, 3.337, "fabriquées"], [3.35, 3.412, "à"], [3.425, 3.862, "façon"], [4.137, 4.262, "une"], [4.275, 4.487, "seule"], [4.5, 5.112, "entreprise"], [5.4, 6.1, "TSMC"], [6.275, 6.35, "à"], [6.362, 6.962, "Taïwan"], [7.825, 8.012, "Le"], [8.025, 8.8, "3 décembre"], [9.125, 9.2, "le"], [9.212, 9.525, "patron"], [9.537, 9.662, "de"], [9.675, 10.15, "Nvidia"], [10.162, 10.212, "est"], [10.225, 10.8, "interrogé"], [10.812, 10.887, "au"], [10.9, 11.275, "Sénat"], [11.587, 11.737, "ses"], [11.75, 12.037, "puces"], [12.05, 12.3, "seraient"], [12.312, 12.65, "passées"], [12.662, 12.737, "en"], [12.75, 12.987, "Chine"], [13.0, 13.062, "en"], [13.075, 13.825, "contrebande"], [14.687, 14.875, "Le"], [14.887, 15.337, "lendemain"], [15.6, 15.937, "Donald"], [15.95, 16.275, "Trump"], [16.287, 16.612, "visite"], [16.625, 16.737, "une"], [16.75, 17.037, "usine"], [17.05, 17.662, "TSMC"], [17.675, 17.725, "en"], [17.737, 18.375, "Arizona"], [19.237, 19.6, "Votre"], [19.612, 20.237, "téléphone"], [20.525, 20.787, "votre"], [20.8, 21.325, "voiture"], [21.6, 22.2, "l'intelligence"], [22.212, 22.937, "artificielle"], [23.225, 23.35, "tout"], [23.362, 23.662, "dépend"], [23.675, 23.8, "de"], [23.812, 23.95, "ces"], [23.962, 24.45, "puces"], [25.312, 25.787, "Retour"], [25.8, 25.85, "en"], [25.862, 26.425, "arrière"], [27.287, 28.55, "1987"], [28.825, 29.162, "Morris"], [29.175, 29.612, "Chang"], [29.787, 30.05, "ancien"], [30.062, 30.175, "de"], [30.187, 30.6, "Texas"], [30.612, 31.125, "Instruments"], [31.425, 31.662, "fonde"], [31.675, 32.287, "TSMC"], [32.3, 32.525, "avec"], [32.537, 32.8, "l'État"], [32.812, 33.312, "taïwanais"], [33.325, 33.375, "et"], [33.387, 33.475, "le"], [33.487, 34.025, "néerlandais"], [34.037, 34.625, "Philips"], [35.487, 35.737, "Son"], [35.75, 36.112, "idée"], [36.425, 36.887, "fabriquer"], [36.9, 37.0, "les"], [37.012, 37.287, "puces"], [37.3, 37.425, "que"], [37.437, 37.525, "les"], [37.537, 37.812, "autres"], [37.825, 38.387, "dessinent"], [39.25, 40.112, "2022"], [40.387, 40.937, "Washington"], [40.95, 41.275, "interdit"], [41.287, 41.7, "l'export"], [41.712, 41.825, "de"], [41.837, 42.062, "puces"], [42.075, 42.525, "avancées"], [42.537, 42.712, "vers"], [42.725, 42.825, "la"], [42.837, 43.1, "Chine"], [43.112, 43.175, "et"], [43.187, 43.387, "vote"], [43.4, 44.837, "52,7 milliards"], [44.85, 44.962, "de"], [44.975, 45.375, "dollars"], [45.387, 45.575, "pour"], [45.587, 45.962, "produire"], [45.975, 46.112, "chez"], [46.125, 46.412, "lui"], [47.275, 47.625, "Pékin"], [47.637, 48.037, "dénonce"], [48.05, 48.175, "une"], [48.187, 48.612, "hégémonie"], [48.625, 49.45, "technologique"], [50.312, 50.75, "Taïwan"], [50.762, 50.925, "voit"], [50.937, 51.062, "dans"], [51.075, 51.212, "ses"], [51.225, 51.587, "usines"], [51.6, 51.662, "un"], [51.675, 52.1, "bouclier"], [52.112, 52.25, "de"], [52.262, 53.0, "silicium"], [53.875, 54.45, "Aujourd'hui"], [54.787, 55.362, "TSMC"], [55.375, 55.687, "promet"], [55.7, 56.875, "265 milliards"], [56.887, 57.0, "de"], [57.012, 57.312, "dollars"], [57.325, 57.375, "aux"], [57.387, 57.975, "États-Unis"], [58.3, 58.45, "mais"], [58.462, 58.6, "ses"], [58.612, 58.875, "puces"], [58.887, 59.0, "les"], [59.012, 59.187, "plus"], [59.2, 59.425, "fines"], [59.437, 59.637, "naissent"], [59.65, 60.0, "d'abord"], [60.012, 60.062, "à"], [60.075, 60.662, "Taïwan"], [61.525, 61.687, "Et"], [61.7, 61.762, "à"], [61.775, 62.312, "Taïwan"], [62.612, 63.187, "justement"]];
+const ctx=document.getElementById('c').getContext('2d');
+const IMG={};
+const FICHIERS=["c_arizona.png", "c_asie.png", "c_chine.png", "c_detroit.png", "c_pays_bas.png", "c_taiwan.png", "c_texas.png", "c_usa.png", "drapeau_cn.svg", "drapeau_nl.svg", "drapeau_tw.svg", "drapeau_us.svg", "loc_phoenix-arizona_2.jpg", "loc_phoenix-arizona_3.jpg", "loc_united-states-capitol-se_1.jpg", "loc_united-states-capitol-se_2.jpg", "nasa_phoenix-arizona_1.jpg", "nasa_taiwan-strait_2.jpg", "ov_car-dashboard_1.jpg", "ov_data-center-servers_1.jpg", "ov_data-center-servers_2.jpg", "ov_microchip-circuit-board_1.jpg", "ov_microchip-circuit-board_2.jpg", "ov_microchip-circuit-board_3.jpg", "ov_nvidia-gpu_1.jpg", "ov_philips-eindhoven_1.jpg", "ov_philips-eindhoven_2.jpg", "ov_semiconductor-clean-room_1.jpg", "ov_silicon-wafer_1.jpg", "ov_silicon-wafer_2.jpg", "ov_smartphone_1.jpg", "ov_taipei-101_1.jpg", "ov_taipei-101_2.jpg", "ov_tsmc-fab_1.jpg", "ov_tsmc-fab_2.jpg", "ov_tsmc-fab_3.jpg", "smk_shield_2.jpg", "toile.png", "wiki_morris-chang_1.jpg", "wiki_tsmc_1.jpg", "wiki_tsmc_2.jpg"];
+function charger(f){return new Promise(r=>{const i=new Image();i.onload=()=>{let o=i;if(f.endsWith('.svg')){o=document.createElement('canvas');o.width=1280;o.height=960;o.getContext('2d').drawImage(i,0,0,1280,960)}IMG[f.split('.')[0]]=o;r()};i.onerror=()=>{console.error('image '+f);r()};i.src='medias/'+f})}
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+const ease=x=>x<0?0:x>1?1:1-Math.pow(1-x,3), easeIO=x=>x<0?0:x>1?1:x*x*(3-2*x);
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)), lerp=(a,b,x)=>a+(b-a)*x;
+function zoomFlou(lt,f,cy=860){const a=ease(lt/.35);ctx.save();ctx.globalAlpha=a;const s=lerp(1.3,1,a);ctx.translate(W/2,cy);ctx.scale(s,s);ctx.translate(-W/2,-cy);ctx.filter=`blur(${(1-a)*9}px)`;f();ctx.restore()}
+function tremble(lt){const k=Math.exp(-lt/.18);return [Math.sin(lt*90)*22*k,Math.cos(lt*77)*16*k]}
+function flash(lt){const a=Math.exp(-lt/.07)*.7;if(a>.01){ctx.fillStyle=`rgba(255,240,210,${a})`;ctx.fillRect(0,0,W,H)}}
+function grosChiffre(txt,lt,y=760,taille=300,coul=OR,sous=null){if(lt<0)return;const [dx,dy]=tremble(lt);zoomFlou(lt,()=>{ctx.save();ctx.translate(dx,dy);
+  ctx.font=`${taille}px "Abril Fatface"`;const w=ctx.measureText(txt).width;if(w>W-140){taille*=(W-140)/w;ctx.font=`${taille}px "Abril Fatface"`}
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=14;ctx.strokeStyle='rgba(20,10,4,.85)';ctx.strokeText(txt,W/2,y);ctx.shadowColor=coul;ctx.shadowBlur=35;ctx.fillStyle=coul;ctx.fillText(txt,W/2,y);ctx.shadowBlur=0;
+  if(sous){ctx.font='52px "Archivo Black"';ctx.lineWidth=10;ctx.strokeText(sous,W/2,y+taille*.62);ctx.fillStyle=CR;ctx.fillText(sous,W/2,y+taille*.62)}ctx.restore()},y);flash(lt)}
+function titre(txt,lt,y=330,taille=92){if(lt<0)return;zoomFlou(lt,()=>{ctx.font=`${taille}px "DM Serif Display"`;ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=12;ctx.strokeStyle='rgba(20,10,4,.8)';
+  txt.split('\n').forEach((l,i)=>{ctx.strokeText(l,W/2,y+i*taille*1.1);ctx.fillStyle=OR;ctx.shadowColor='rgba(229,181,71,.5)';ctx.shadowBlur=20;ctx.fillText(l,W/2,y+i*taille*1.1);ctx.shadowBlur=0});ctx.textAlign='left'},y)}
+function mot(txt,lt,y,taille=96,coul=CR){if(lt<0)return;zoomFlou(lt,()=>{ctx.font=`${taille}px "Archivo Black"`;ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=14;ctx.strokeStyle='rgba(15,8,3,.9)';
+  txt.split('\n').forEach((l,i)=>{ctx.strokeText(l,W/2,y+i*taille*1.05);ctx.fillStyle=coul;ctx.fillText(l,W/2,y+i*taille*1.05)});ctx.textAlign='left'},y)}
+function tampon(txt,lt,x,y,coul=RG,rot=-.18){if(lt<0)return;const a=ease(lt/.18);ctx.save();ctx.translate(x,y);ctx.rotate(rot);const s=lerp(2.4,1,a);ctx.scale(s,s);ctx.globalAlpha=a*.92;
+  ctx.font='92px "Archivo Black"';const w=ctx.measureText(txt).width+60;ctx.strokeStyle=coul;ctx.lineWidth=10;ctx.strokeRect(-w/2,-68,w,136);ctx.lineWidth=3;ctx.strokeRect(-w/2+14,-54,w-28,108);
+  ctx.fillStyle=coul;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(txt,0,6);ctx.restore()}
+function mention(txt,y,coul=CR){ctx.font='bold 32px "Space Mono"';ctx.textAlign='center';ctx.lineJoin='round';ctx.lineWidth=8;ctx.strokeStyle='rgba(10,6,2,.9)';ctx.strokeText(txt,W/2,y);ctx.fillStyle=coul;ctx.fillText(txt,W/2,y);ctx.textAlign='left'}
+function avion(x,y,s,rot=0){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.scale(s,s);ctx.fillStyle='#1a120a';ctx.shadowColor=OR;ctx.shadowBlur=25;ctx.beginPath();ctx.moveTo(-90,-8);ctx.lineTo(80,-8);ctx.quadraticCurveTo(100,0,80,8);ctx.lineTo(-90,8);ctx.closePath();ctx.fill();
+  ctx.beginPath();ctx.moveTo(-10,-6);ctx.lineTo(-40,-75);ctx.lineTo(-20,-75);ctx.lineTo(25,-6);ctx.fill();ctx.beginPath();ctx.moveTo(-10,6);ctx.lineTo(-40,75);ctx.lineTo(-20,75);ctx.lineTo(25,6);ctx.fill();
+  ctx.beginPath();ctx.moveTo(-85,-6);ctx.lineTo(-100,-35);ctx.lineTo(-88,-35);ctx.lineTo(-70,-6);ctx.fill();ctx.restore()}
+function missile(x0,y0,x1,y1,lt,d=.7){if(lt<0)return false;const a=clamp(lt/d,0,1);ctx.save();ctx.strokeStyle=CR;ctx.lineWidth=6;ctx.shadowColor='#fff';ctx.shadowBlur=30;ctx.beginPath();
+  for(let i=0;i<=20;i++){const b=a*i/20;ctx.lineTo(lerp(x0,x1,b),lerp(y0,y1,b)-Math.sin(b*Math.PI)*160)}ctx.stroke();ctx.restore();return a>=1}
+function eclat(x,y,lt){if(lt<0||lt>.8)return;const r=lerp(20,240,ease(lt/.5)),a=1-lt/.8;const g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,250,220,${a})`);g.addColorStop(.4,`rgba(229,181,71,${a*.8})`);g.addColorStop(1,'rgba(214,44,48,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}
+function sepia(a){if(a<=0)return;ctx.save();ctx.globalCompositeOperation='color';ctx.globalAlpha=a;ctx.fillStyle='#8a6a3a';ctx.fillRect(0,0,W,H);ctx.restore()}
+
+
+// ---------- visuels
+// img(nom) : image chargée depuis medias/ (nom de fichier sans extension) ; repli sur la première image si absente
+function img(nom){if(IMG[nom])return IMG[nom];if(nom)console.error('image absente : '+nom);return Object.entries(IMG).find(([k])=>k!='toile'&&!k.startsWith('drapeau_'))[1]}
+// plein écran recadré (images verticales, carrées, cartes) avec poussée nette
+function plein(nom,u,c0=[.5,.5,1],c1=null){const im=img(nom);c1=c1||[c0[0],c0[1],c0[2]*.82];const k=easeIO(u);
+  let hh=lerp(c0[2],c1[2],k)*im.height,ww=hh*W/H;if(ww>im.width){ww=im.width;hh=ww*H/W}
+  const cx=lerp(c0[0],c1[0],k)*im.width,cy=lerp(c0[1],c1[1],k)*im.height;ctx.drawImage(im,clamp(cx-ww/2,0,im.width-ww),clamp(cy-hh/2,0,im.height-hh),ww,hh,0,0,W,H)}
+// tableau encadré : image paysage entière dans un cadre doré, fond = même image floutée
+function cadre(nom,u,y=760,derive=1){const im=img(nom);
+  ctx.save();ctx.filter='blur(26px) brightness(.38) sepia(.35)';const hh=im.height,ww=hh*W/H;ctx.drawImage(im,(im.width-ww)/2,0,ww,hh,-60,-60,W+120,H+120);ctx.restore();
+  const s=lerp(1,1.09,easeIO(u)),k=Math.min(980/im.width,1120/im.height),w=im.width*k*s,h=im.height*k*s,x=W/2-w/2+derive*lerp(-12,12,u),yy=y-h/2;
+  ctx.save();ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=50;ctx.fillStyle='#000';ctx.fillRect(x-26,yy-26,w+52,h+52);ctx.restore();
+  const g=ctx.createLinearGradient(x-26,yy-26,x+w+26,yy+h+26);g.addColorStop(0,'#7a5a1c');g.addColorStop(.3,'#e8c66a');g.addColorStop(.55,'#8f6a22');g.addColorStop(.8,'#f0d27a');g.addColorStop(1,'#6b4c15');
+  ctx.fillStyle=g;ctx.fillRect(x-26,yy-26,w+52,h+52);ctx.strokeStyle='#3a2a0a';ctx.lineWidth=3;ctx.strokeRect(x-26,yy-26,w+52,h+52);ctx.strokeRect(x-8,yy-8,w+16,h+16);
+  ctx.drawImage(im,x,yy,w,h)}
+// drapeau qui flotte (SVG officiel flag-icons)
+function drapeau(code,x,y,w,t){const im=img('drapeau_'+code),h=w*.75,n=48;
+  for(let i=0;i<n;i++){const v=i/n,dy=Math.sin(v*6-t*5)*16*v,sh=.13*Math.cos(v*6-t*5)*v;ctx.drawImage(im,v*im.width,0,im.width/n+1,im.height,x+v*w,y+dy,w/n+1,h);
+    ctx.fillStyle=sh>0?`rgba(0,0,0,${sh*1.5})`:`rgba(255,240,200,${-sh})`;ctx.fillRect(x+v*w,y+dy,w/n+1,h)}
+  ctx.save();ctx.globalCompositeOperation='overlay';ctx.globalAlpha=.35;ctx.drawImage(IMG.toile,x,y,w,h);ctx.restore()}
+function fondDrapeau(nom){ctx.save();ctx.filter='blur(30px) brightness(.3) sepia(.5)';const im=img(nom);ctx.drawImage(im,0,0,im.width,im.height,-100,-100,W+200,H+200);ctx.restore()}
+function fondRouge(nom){ctx.save();ctx.filter='blur(22px) brightness(.5) sepia(.6)';const im=img(nom);ctx.drawImage(im,0,0,im.width,im.height,-80,-80,W+160,H+160);ctx.restore();
+  ctx.save();ctx.globalCompositeOperation='multiply';const g=ctx.createLinearGradient(0,0,W*.3,H);g.addColorStop(0,'#9a1a20');g.addColorStop(1,'#3a070b');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.restore()}
+function sepiaTon(a){if(a<=0)return;ctx.save();ctx.globalCompositeOperation='color';ctx.globalAlpha=a;ctx.fillStyle='#8a6a3a';ctx.fillRect(0,0,W,H);ctx.restore()}
+function rewind(lt){const a=clamp(1-lt/.6,0,1);if(a<=0)return;const r=rng(Math.floor(lt*FPS)+1);
+  for(let b=0;b<12;b++){const y=Math.floor(r()*H),h=10+Math.floor(r()*50),dx=Math.floor((r()-.5)*150*a);ctx.drawImage(ctx.canvas,0,y,W,h,dx,y,W,h)}
+  for(let y=0;y<H;y+=6){ctx.fillStyle=`rgba(0,0,0,${.16*a})`;ctx.fillRect(0,y,W,2)}ctx.font='bold 60px "Space Mono"';ctx.fillStyle=`rgba(255,255,255,${a})`;ctx.fillText('◀◀ REWIND',90,400)}
+function finition(t){ctx.save();ctx.globalCompositeOperation='overlay';ctx.globalAlpha=.28;ctx.drawImage(IMG.toile,0,0);ctx.restore();
+  const v=ctx.createRadialGradient(W/2,H*.45,320,W/2,H*.45,1250);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(10,6,2,.68)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+  const g=ctx.createLinearGradient(0,1050,0,H);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,'rgba(0,0,0,.5)');g.addColorStop(1,'rgba(0,0,0,.6)');ctx.fillStyle=g;ctx.fillRect(0,1050,W,H-1050);
+  ctx.strokeStyle='rgba(229,181,71,.5)';ctx.lineWidth=3;ctx.strokeRect(34,34,W-68,H-68)}
+function particules(t){const r=rng(42);for(let i=0;i<40;i++){const x0=r()*W,y0=r()*H,v=15+r()*40,ph=r()*6.28,sz=1+r()*2.4;
+  const x=(x0+Math.sin(t*.5+ph)*30)%W,y=((y0-t*v)%H+H)%H;ctx.globalAlpha=.12+.3*Math.abs(Math.sin(t*1.3+ph));ctx.fillStyle=OR;ctx.beginPath();ctx.arc(x,y,sz,0,7);ctx.fill()}ctx.globalAlpha=1}
+
+// ---------- plans
+const P=[];const plan=(t0,f,o={})=>P.push({t0,f,...o});
+const TW=[.5,.45,.75];
+plan(0.0,(lt,u)=>{plein('c_taiwan',u,TW,[.5,.45,.6]);grosChiffre('72,5 %',lt,820,260,OR,'DU MARCHÉ MONDIAL')});
+plan(1.1,(lt,u)=>{plein('ov_silicon-wafer_2',u,[.5,.5,1],[.5,.5,.85])});
+plan(2.2,(lt,u)=>{cadre('ov_microchip-circuit-board_1',u,760);mot('PUCES',lt,330,140,OR)});
+plan(3.3,(lt,u)=>{cadre('ov_semiconductor-clean-room_1',u,760);mot('À FAÇON',lt,330,120,CR)});
+plan(4.2,(lt,u)=>{fondRouge('ov_silicon-wafer_2');mot('UNE SEULE\nENTREPRISE',lt,700,120,OR)});
+plan(5.3,(lt,u)=>{cadre('wiki_tsmc_2',u,760);titre('TSMC',lt,300)});
+plan(6.3,(lt,u,t)=>{fondDrapeau('ov_taipei-101_1');drapeau('tw',90,560,900,t);mot('TAÏWAN',lt,330,130,OR)});
+plan(7.2,(lt,u)=>{cadre('ov_taipei-101_1',u,760)});
+plan(7.9,(lt,u)=>{fondRouge('loc_united-states-capitol-se_1');grosChiffre('3 DÉC.',lt,700,260,OR)});
+plan(9.0,(lt,u)=>{plein('ov_nvidia-gpu_1',u,[.5,.5,1],[.5,.5,.85]);mot('NVIDIA',lt,330,130,OR)});
+plan(10.1,(lt,u)=>{cadre('loc_united-states-capitol-se_1',u,760);mot('SÉNAT',lt,330,140,OR)});
+plan(11.3,(lt,u)=>{cadre('ov_microchip-circuit-board_2',u,760);mot('SES PUCES',lt,330,120,OR)});
+plan(12.4,(lt,u)=>{plein('c_chine',u,[.5,.5,.85],[.55,.5,.65]);mot('CHINE',lt,330,140,RG)});
+plan(13.2,(lt,u,t)=>{fondDrapeau('c_chine');drapeau('cn',90,560,900,t);tampon('CONTREBANDE',lt-.1,W/2,400,RG,-.1)});
+plan(14.6,(lt,u)=>{plein('c_usa',u,[.5,.5,.85],[.45,.5,.65]);mot('LE LENDEMAIN',lt,330,110,CR)});
+plan(15.6,(lt,u,t)=>{fondDrapeau('nasa_phoenix-arizona_1');drapeau('us',90,560,900,t);mot('TRUMP',lt,330,130,OR)});
+plan(16.6,(lt,u)=>{cadre('wiki_tsmc_1',u,760);mot('USINE TSMC',lt,330,110,OR)});
+plan(17.6,(lt,u)=>{plein('c_arizona',u,[.45,.55,.85],[.42,.6,.6]);mot('ARIZONA',lt,330,130,OR)});
+plan(18.6,(lt,u)=>{plein('nasa_phoenix-arizona_1',u,[.5,.5,1],[.5,.5,.8])});
+plan(19.4,(lt,u)=>{cadre('ov_smartphone_1',u,760);mot('VOTRE\nTÉLÉPHONE',lt,300,110,OR)});
+plan(20.6,(lt,u)=>{cadre('ov_car-dashboard_1',u,760);mot('VOTRE\nVOITURE',lt,300,110,OR)});
+plan(21.5,(lt,u)=>{plein('ov_data-center-servers_1',u,[.5,.5,1],[.5,.5,.85]);mot('INTELLIGENCE\nARTIFICIELLE',lt,330,96,OR)});
+plan(22.6,(lt,u)=>{cadre('ov_data-center-servers_2',u,760)});
+plan(23.3,(lt,u)=>{cadre('ov_microchip-circuit-board_3',u,760);mot('TOUT DÉPEND',lt,330,110,RG)});
+plan(24.3,(lt,u)=>{plein('ov_silicon-wafer_1',u,[.5,.5,1],[.5,.5,.85]);mot('DE CES PUCES',lt,330,110,OR)});
+plan(25.2,(lt,u)=>{plein('c_asie',u,[.55,.5,.85],[.6,.55,.6]);sepiaTon(.7);titre('Retour en arrière',lt,300)},{rewind:true});
+plan(26.4,(lt,u)=>{cadre('ov_philips-eindhoven_2',u,760);sepiaTon(.6)});
+plan(27.2,(lt,u)=>{fondRouge('wiki_morris-chang_1');grosChiffre('1987',lt,720,330,OR)});
+plan(28.6,(lt,u)=>{cadre('wiki_morris-chang_1',u,760);sepiaTon(.4);titre('Morris Chang',lt,280)});
+plan(29.8,(lt,u)=>{plein('c_texas',u,[.55,.5,.85],[.6,.45,.65]);sepiaTon(.3);mot('TEXAS\nINSTRUMENTS',lt,300,100,OR)});
+plan(30.9,(lt,u,t)=>{fondDrapeau('ov_tsmc-fab_1');drapeau('tw',90,560,900,t);mot('FONDE TSMC',lt,330,110,OR)});
+plan(31.8,(lt,u)=>{cadre('ov_tsmc-fab_2',u,760);sepiaTon(.3)});
+plan(32.6,(lt,u)=>{cadre('ov_tsmc-fab_3',u,760);mot("L'ÉTAT\nTAÏWANAIS",lt,300,110,OR)});
+plan(33.5,(lt,u)=>{plein('c_pays_bas',u,[.5,.5,.85],[.5,.6,.6]);mot('PHILIPS',lt,330,130,OR)});
+plan(34.4,(lt,u)=>{cadre('ov_philips-eindhoven_1',u,760);mention('EINDHOVEN · PAYS-BAS',300,OR)});
+plan(35.4,(lt,u,t)=>{fondDrapeau('ov_philips-eindhoven_1');drapeau('nl',90,560,900,t);mot('SON IDÉE',lt,330,120,CR)});
+plan(36.4,(lt,u)=>{cadre('ov_semiconductor-clean-room_1',u,760,-1);mot('FABRIQUER',lt,330,120,OR)});
+plan(37.4,(lt,u)=>{plein('ov_microchip-circuit-board_1',u,[.5,.5,1],[.5,.5,.85]);mot('CE QUE LES AUTRES\nDESSINENT',lt,330,86,CR)});
+plan(38.9,(lt,u)=>{fondRouge('ov_microchip-circuit-board_2');grosChiffre('2022',lt,720,330,OR)});
+plan(40.2,(lt,u)=>{cadre('loc_united-states-capitol-se_2',u,760);mot('WASHINGTON',lt,330,110,OR)});
+plan(41.1,(lt,u,t)=>{fondDrapeau('c_texas');drapeau('us',260,320,560,t);drapeau('cn',260,740,560,t+1.0);tampon('INTERDIT',lt-.2,W/2,200,RG,-.1)});
+plan(42.4,(lt,u)=>{plein('c_asie',u,[.45,.45,.7],[.45,.45,.55]);mot('VERS LA CHINE',lt,330,110,RG)});
+plan(43.2,(lt,u)=>{fondRouge('loc_united-states-capitol-se_2');grosChiffre('52,7 Md$',lt,680,230,OR,'VOTÉS EN 2022')});
+plan(44.9,(lt,u)=>{cadre('wiki_tsmc_1',u,760,-1);mot('PRODUIRE\nCHEZ LUI',lt,300,110,OR)});
+plan(46.1,(lt,u)=>{cadre('loc_phoenix-arizona_3',u,760);sepiaTon(.2)});
+plan(47.1,(lt,u,t)=>{fondDrapeau('c_detroit');drapeau('cn',90,560,900,t);mot('PÉKIN',lt,330,130,OR)});
+plan(48.1,(lt,u)=>{plein('c_detroit',u,[.4,.4,.85],[.35,.35,.65]);mot('HÉGÉMONIE\nTECHNOLOGIQUE',lt,330,96,RG)});
+plan(49.4,(lt,u)=>{plein('nasa_taiwan-strait_2',u,[.5,.5,1],[.5,.5,.8])});
+plan(50.2,(lt,u)=>{cadre('ov_taipei-101_2',u,760);mot('TAÏWAN',lt,330,130,OR)});
+plan(51.2,(lt,u)=>{cadre('ov_tsmc-fab_1',u,760);mot('SES USINES',lt,330,110,OR)});
+plan(52.0,(lt,u)=>{plein('smk_shield_2',u,[.5,.45,.9],[.5,.4,.75]);mot('BOUCLIER\nDE SILICIUM',lt,330,110,OR)});
+plan(53.2,(lt,u)=>{plein('ov_silicon-wafer_1',u,[.5,.5,.85],[.5,.5,1])});
+plan(53.8,(lt,u,t)=>{fondDrapeau('ov_data-center-servers_2');drapeau('us',90,560,900,t);titre("Aujourd'hui",lt,300)});
+plan(54.8,(lt,u)=>{cadre('wiki_tsmc_2',u,760,-1);mot('TSMC PROMET',lt,330,110,OR)});
+plan(55.6,(lt,u)=>{fondRouge('ov_tsmc-fab_3');grosChiffre('265 Md$',lt,680,250,OR,'PROMIS AUX ÉTATS-UNIS')});
+plan(57.2,(lt,u)=>{plein('c_usa',u,[.4,.6,.7],[.3,.65,.5]);mot('ÉTATS-UNIS',lt,330,120,OR)});
+plan(58.2,(lt,u)=>{cadre('ov_nvidia-gpu_1',u,760);mot('MAIS',lt,330,140,RG)});
+plan(58.9,(lt,u)=>{cadre('ov_microchip-circuit-board_3',u,760,-1);mot('LES PLUS FINES',lt,330,110,OR)});
+plan(59.9,(lt,u)=>{cadre('ov_tsmc-fab_2',u,760,-1);mot("D'ABORD\nÀ TAÏWAN",lt,300,110,OR)});
+plan(61.0,(lt,u)=>{plein('nasa_taiwan-strait_2',u,[.5,.5,.8],[.5,.5,.9])});
+plan(61.8,(lt,u)=>{plein('c_taiwan',u,[.5,.45,.9],TW);mot('JUSTEMENT…',lt,330,110,OR)});
+
+
+// ---------- sous-titres
+const CLES_OR=["TSMC", "TAÏWAN", "PUCES", "NVIDIA", "SÉNAT", "TRUMP", "ARIZONA", "1987", "PHILIPS", "2022", "WASHINGTON", "MILLIARDS", "SILICIUM", "BOUCLIER", "TÉLÉPHONE"];
+const CLES_RG=["CONTREBANDE", "CHINE", "INTERDIT", "HÉGÉMONIE", "DÉNONCE", "PÉKIN"];
+const PUNCH=MOTS.filter(m=>{const u=m[2].toUpperCase();return CLES_RG.some(k=>u.includes(k))||CLES_OR.some(k=>u.includes(k))}).map(m=>m[0]);
+function punch(t){let z=0;for(const k of PUNCH)if(k<=t&&t-k<.3)z=Math.max(z,Math.exp(-(t-k)/.1));return 1+.045*z}
+function sousTitre(t){let m=null;for(const x of MOTS){if(t>=x[0]-.03&&t<x[1]+.12)m=x}if(!m)return;
+  const txt=m[2].toUpperCase().replace(/[.,:;?!](?!\d)/g,'').trim();const lt=t-m[0];const s=lerp(1.3,1,ease(lt/.08));
+  const cle=CLES_RG.some(k=>txt.includes(k))?RG:CLES_OR.some(k=>txt.includes(k))?OR:null;
+  ctx.save();ctx.translate(W/2,1320);ctx.scale(s,s);let taille=104;ctx.font=`${taille}px "Archivo Black"`;let w=ctx.measureText(txt).width;if(w>860){taille*=860/w;ctx.font=`${taille}px "Archivo Black"`;w=860}
+  ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';ctx.lineWidth=16;ctx.strokeStyle='#000';ctx.strokeText(txt,0,0);ctx.fillStyle=cle||'#fff';ctx.fillText(txt,0,0);
+  if(cle){ctx.fillStyle=cle;ctx.fillRect(-w/2,taille*.52,w,10)}ctx.restore()}
+
+// ---------- transitions variées (2 à 4 images)
+function rendu(t){const pi=P.reduce((a,p,i)=>t>=p.t0?i:a,0),p=P[pi],lt=t-p.t0,fin=(P[pi+1]?P[pi+1].t0:DUREE),u=lt/(fin-p.t0);
+  const N=4,dt=t-p.t0,tr=pi>0&&dt<N/FPS?{type:(pi*7)%5,k:1-dt/(N/FPS)}:null;
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.filter='none';ctx.globalAlpha=1;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+  const z=punch(t);ctx.translate(W/2,H/2);ctx.scale(z,z);
+  if(tr&&tr.type==0){const s=1+tr.k*.45;ctx.scale(s,s);ctx.filter=`blur(${tr.k*8}px)`}
+  if(tr&&tr.type==1){ctx.translate(-tr.k*W*.35,0);ctx.filter=`blur(${tr.k*16}px)`}
+  if(tr&&tr.type==4){ctx.translate(tr.k*W*.25,0);ctx.rotate(tr.k*.04)}
+  ctx.translate(-W/2,-H/2);p.f(lt,u,t);ctx.restore();
+  if(tr&&tr.type==2){ctx.fillStyle=`rgba(255,235,190,${tr.k*.75})`;ctx.fillRect(0,0,W,H)}
+  if(tr&&tr.type==3){ctx.fillStyle=`rgba(0,0,0,${tr.k*.85})`;ctx.fillRect(0,0,W,H)}
+  if(p.rewind)rewind(lt);
+  particules(t);finition(t);sousTitre(t)}
+window.PRET=(async()=>{await Promise.all(FICHIERS.map(charger));for(const f of ['300px "Abril Fatface"','100px "Archivo Black"','92px "DM Serif Display"','26px "Space Mono"','bold 60px "Space Mono"'])await document.fonts.load(f,'ÉÀ0123');await document.fonts.ready;rendu(0);return true})();
+window.seek=async t=>{await window.PRET;rendu(Math.min(t,DUREE-1/FPS))};
+</script></body></html>
