@@ -40,3 +40,4 @@ C'est la seule source pour choisir un sujet (voir kit/TACHE.md, étape b). Ce fi
 | 029 | S073 | Cuba : 64 ans d'embargo | 2026-12-03 |
 | 030 | S024 | Soudan : 34 millions de personnes à secourir | 2026-12-04 |
 | 031 | S031 | Semi-conducteurs : 72,5 % du marché dans une seule entreprise | 2026-12-05 |
+| 032 | S079 | Mer de Chine : neuf traits sur une carte | 2026-12-06 |
