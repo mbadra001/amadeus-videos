@@ -41,3 +41,4 @@ C'est la seule source pour choisir un sujet (voir kit/TACHE.md, étape b). Ce fi
 | 030 | S024 | Soudan : 34 millions de personnes à secourir | 2026-12-04 |
 | 031 | S031 | Semi-conducteurs : 72,5 % du marché dans une seule entreprise | 2026-12-05 |
 | 032 | S079 | Mer de Chine : neuf traits sur une carte | 2026-12-06 |
+| 033 | S017 | Syrie : cinq puissances, un seul pays | 2026-12-07 |
